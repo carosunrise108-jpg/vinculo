@@ -34,6 +34,31 @@ async function logWebhook(admin: Admin, row: { event_id?: string; type?: string;
   if (error) console.error('webhook_log insert falló', { code: error.code, message: error.message });
 }
 
+// ── TEMPORAL (borrar tras verificar el formato real de Hotmart — ver ESTADO.md) ──
+// Guarda la FORMA del evento sin datos personales, para ajustar la detección de plan mensual/anual
+// y el evento de inicio de prueba. Redacta correo, nombres, teléfono, documento, dirección e IP.
+const CLAVES_PII = /^(email|first_name|last_name|phone|phone_number|phone_checkout_number|document|document_type|address|zip_code|ip|checkout_phone|cell|number|complement|city|state|country|neighborhood|street)$/i;
+
+function redactar(valor: unknown, padre = ''): unknown {
+  if (Array.isArray(valor)) return valor.map((v) => redactar(v, padre));
+  if (valor && typeof valor === 'object') {
+    return Object.fromEntries(
+      Object.entries(valor as Record<string, unknown>).map(([k, v]) => {
+        const esNombrePersona = k.toLowerCase() === 'name' && /^(buyer|subscriber|producer|affiliate|user|client)$/i.test(padre);
+        return [k, CLAVES_PII.test(k) || esNombrePersona ? '[redactado]' : redactar(v, k)];
+      })
+    );
+  }
+  return valor;
+}
+
+async function guardarFormaDelEvento(admin: Admin, payload: Record<string, unknown>) {
+  const { error } = await admin
+    .from('webhook_payloads_debug')
+    .insert({ event: typeof payload.event === 'string' ? payload.event : null, payload: redactar(payload) });
+  if (error) console.error('webhook_payloads_debug insert falló', { code: error.code, message: error.message });
+}
+
 const REPLAY_WINDOW_MS = 5 * 60 * 1000;
 
 function isFresh(ts?: number): boolean {
@@ -90,6 +115,8 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ error: 'bad request' }, { status: 400 });
   }
+
+  await guardarFormaDelEvento(admin, payload); // TEMPORAL — ver arriba
 
   // 4. Frescura (anti-replay).
   const ts = payload.creation_date ?? payload.data?.purchase?.approved_date;
