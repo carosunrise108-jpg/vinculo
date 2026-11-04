@@ -216,3 +216,10 @@ impacto. Ejecutado:
 - La usuaria NO es técnica. Hablar simple, sin jerga, español latino neutro. No narrar la cocina.
 - Riesgo: cifras de mercado del doc original confirmadas en líneas generales, pero varias fuentes propias quedan por cerrar (checkout real de Hotmart, Mobbin de Reframe, Meta Ads Library). Anotado en las fichas.
 - Servidor de desarrollo: si se retoma la landing en otra sesión, usar `preview_start` con la config `vinculo-dev` (`.claude/launch.json`) para verla corriendo.
+
+## ⏸️ CHECKPOINT (2026-11-04)
+- Fase: preparación de lanzamiento. Hotmart aprobado y activo; compra real de prueba PENDIENTE (requiere que la usuaria haga `git push` — hay 2 commits sin subir: guiones Presencia + captura temporal de eventos).
+- Usuaria grabando los audios de Quietud. Pantalla en curso: ninguna. Yo adelanto: páginas legales, datos de Presencia, backoffice.
+- Tras la compra de prueba: leer `webhook_payloads_debug`, arreglar detección de plan y evento de inicio de prueba, y BORRAR tabla + `redactar`/`guardarFormaDelEvento` de `app/api/webhooks/hotmart/route.ts`.
+- ✅ (2026-11-04) Páginas legales creadas: /privacidad, /terminos, /reembolsos, /aviso-importante (footer actualizado; "Aviso de IA" eliminado porque la app no usa IA). Sin revisor (pantallas secundarias). Captura: docs/revisiones/legal-privacidad-390.png. ⚠️ PENDIENTE dueña: confirmar nombre/razón social, país y correo reales en `components/legal/LegalPage.tsx` (RESPONSABLE) y verificar los teléfonos de ayuda por país; idealmente validar con abogada local.
+- ✅ Datos de las 7 prácticas de Presencia cargados en `lib/practicas.ts` (etapa 2 sigue cerrada: se abre sumando 2 a ETAPAS_DISPONIBLES cuando estén grabados los audios `presencia-*`).

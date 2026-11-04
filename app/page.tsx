@@ -212,7 +212,7 @@ export default function LandingVinculo() {
           { label: 'Privacidad', href: '/privacidad' },
           { label: 'Términos y Condiciones', href: '/terminos' },
           { label: 'Reembolsos', href: '/reembolsos' },
-          { label: 'Aviso de IA', href: '/aviso-ia' },
+          { label: 'Aviso importante', href: '/aviso-importante' },
         ]}
       />
 
