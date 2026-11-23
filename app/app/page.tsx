@@ -22,22 +22,18 @@ import {
 import { Bell, Check, Compass, Home as HomeIcon, Lock, LogOut, Map as MapIcon, MessageCircle, NotebookText, Pause, Play, X } from 'lucide-react';
 import { Hairline, IconChip } from '@/components/landing/ui';
 import { VinculoSimbolo } from '@/components/brand/simbolo';
-import { MapaConexion, LeyendaMapa } from '@/components/brand/mapa-conexion';
-import { CartaConexion } from '@/components/brand/carta-conexion';
+import { MapaProgreso, LeyendaEtapas, resumenProgreso } from '@/components/brand/mapa-progreso';
 import {
   ETAPAS,
   leerRegistro,
-  leerResultadoMapa,
   migrarOnboardingSiHaceFalta,
   registrarPasoHoy,
-  categoriaMasDebil,
   guardarEntradaDiario,
   leerEntradasDiario,
   type EntradaDiario,
   type EstadoPaso,
   type RegistroApp,
 } from '@/components/app/storage';
-import type { ResultadoCategoria } from '@/lib/test-vinculo';
 import {
   ETAPAS_DISPONIBLES,
   NOTA_NO_TERAPIA,
@@ -110,7 +106,6 @@ export default function AppVinculo() {
   const [tab, setTab] = useState<Tab>('hoy');
   const [practicaAbierta, setPracticaAbierta] = useState(false);
   const [registro, setRegistro] = useState<RegistroApp | null>(null);
-  const [resultadoMapa, setResultadoMapa] = useState<ResultadoCategoria[] | null | 'cargando'>('cargando');
   const [entradas, setEntradas] = useState<EntradaDiario[] | null>(null);
   const [errorGuardado, setErrorGuardado] = useState(false);
   const [ultimoIntento, setUltimoIntento] = useState<EstadoPaso | null>(null);
@@ -126,7 +121,6 @@ export default function AppVinculo() {
       }
       await migrarOnboardingSiHaceFalta();
       setRegistro(await leerRegistro());
-      setResultadoMapa(await leerResultadoMapa());
       setEntradas(await leerEntradasDiario());
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -211,7 +205,7 @@ export default function AppVinculo() {
               />
             )}
             {tab === 'camino' && <PantallaCamino registro={registro} />}
-            {tab === 'mapa' && <PantallaMapa resultado={resultadoMapa} />}
+            {tab === 'mapa' && <PantallaMapa registro={registro} />}
             {tab === 'diario' && (
               <PantallaDiario
                 registro={registro}
@@ -527,44 +521,42 @@ export function PantallaCamino({ registro }: { registro: RegistroApp | null }) {
   );
 }
 
-export function PantallaMapa({ resultado }: { resultado: ResultadoCategoria[] | null | 'cargando' }) {
-  if (resultado === 'cargando') {
-    return (
-      <div className="flex flex-col gap-6" aria-busy="true">
-        <div className="h-10 w-1/2 animate-pulse rounded-[var(--radius-button)] bg-[var(--surface-2)]" />
-        <div className="h-[300px] w-full animate-pulse rounded-[var(--radius-card)] bg-[var(--surface-2)]" />
-      </div>
-    );
-  }
-
-  if (!resultado) {
-    return (
-      <div className="flex flex-col items-center gap-3 pt-16 text-center">
-        <IconChip icon={MapIcon} tone="muted" />
-        <p className="text-[15px] text-[var(--text-secondary)]">Todavía no tenemos tu Mapa. Responde tu test para verlo aquí.</p>
-      </div>
-    );
-  }
-
-  const debil = categoriaMasDebil(resultado);
+export function PantallaMapa({ registro }: { registro: RegistroApp | null }) {
+  const { hechos, vueltas } = resumenProgreso(registro);
+  const etapa = ETAPAS.find((e) => e.numero === (registro?.etapaActual ?? 1));
   return (
     <>
       <motion.header variants={item} className="mb-6">
-        <p className="text-[13px] font-medium text-[var(--text-tertiary)]">Actualizado con tu progreso</p>
+        <p className="text-[13px] font-medium text-[var(--text-tertiary)]">Crece con cada práctica</p>
         <h1 className="mt-1 text-[26px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)]">
-          Tu Mapa <span className="italic text-[var(--accent)]">de conexión</span>
+          Tu <span className="italic text-[var(--accent)]">Mapa</span>
         </h1>
+        <p className="mt-2 text-[14px] leading-relaxed text-[var(--text-secondary)]">
+          Empieza en ti. Cada práctica enciende un punto nuevo, y cada vuelta le suma una capa.
+        </p>
       </motion.header>
 
-      <motion.div variants={item}>
-        <MapaConexion resultado={resultado} />
+      <motion.div variants={item} className="rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+        <MapaProgreso registro={registro} />
       </motion.div>
-      <motion.div variants={item}>
-        <LeyendaMapa />
+
+      <motion.div variants={item} className="mt-4 grid grid-cols-3 gap-3 text-center">
+        <div className="rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+          <p className="text-[24px] font-bold text-[var(--text-primary)] [font-family:var(--font-display)]">{hechos}</p>
+          <p className="text-[12px] text-[var(--text-secondary)]">prácticas</p>
+        </div>
+        <div className="rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+          <p className="text-[24px] font-bold text-[var(--text-primary)] [font-family:var(--font-display)]">{registro?.vuelta ?? 1}</p>
+          <p className="text-[12px] text-[var(--text-secondary)]">{vueltas === 0 ? 'primera vuelta' : 'vuelta actual'}</p>
+        </div>
+        <div className="rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
+          <p className="text-[24px] font-bold text-[var(--text-primary)] [font-family:var(--font-display)]">{etapa?.numero ?? 1}</p>
+          <p className="text-[12px] text-[var(--text-secondary)]">{etapa?.nombre ?? 'Quietud'}</p>
+        </div>
       </motion.div>
 
       <motion.div variants={item} className="mt-5">
-        <CartaConexion categoria={debil.categoria} />
+        <LeyendaEtapas />
       </motion.div>
 
       <motion.p variants={item} className="mt-6 text-center text-[13px] text-[var(--text-tertiary)]">
