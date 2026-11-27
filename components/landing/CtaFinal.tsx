@@ -70,7 +70,8 @@ export function CtaFinal({
         <motion.h2
           variants={item}
           className="text-balance text-[30px] font-bold leading-[1.15] [font-family:var(--font-display)] md:text-[44px]"
-          style={{ color: 'var(--bg)' }}
+          // En este bloque oscuro el acento "Noche" no se lee: se usa "Alba" para la palabra clave.
+          style={{ color: 'var(--bg)', ['--accent' as string]: 'var(--accent-2)' }}
         >
           <MarkedCopy text={h2Marked} />
         </motion.h2>
@@ -83,8 +84,11 @@ export function CtaFinal({
           <MarkedCopy text={futurePacingMarked} />
         </motion.p>
 
-        <motion.div variants={item} className="mt-8 w-full sm:w-auto">
-          {/* Acento pleno sobre fondo invertido = el máximo contraste de la página */}
+        <motion.div
+          variants={item}
+          className="mt-8 w-full sm:w-auto [&>a]:!bg-[var(--bg)] [&>a]:!text-[var(--text-primary)]"
+        >
+          {/* Píldora clara sobre fondo de tinta: se invierte para no desaparecer */}
           <CtaButton href={ctaHref} alto={56}>
             {ctaLabel}
           </CtaButton>

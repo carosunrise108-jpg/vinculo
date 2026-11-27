@@ -1,3 +1,5 @@
+> ⚠️ REENFOQUE 2026-11-27: el copy VIGENTE está en app/page.tsx (ver docs/copy/nuevo-enfoque-borrador.md). Lo de abajo es la versión anterior (soledad / test de 12 preguntas), archivada.
+
 # Copy marcado — página de ventas de Vínculo
 
 > Derivado de `FICHA-AVATAR.md` (57). Cada pieza cita el campo de origen. Marcadores: `[acento]…[/acento]` (color de marca), `[b]…[/b]` (semibold).

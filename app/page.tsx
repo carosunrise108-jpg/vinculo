@@ -8,7 +8,7 @@
 // Modelo de monetización: MODELO 2, variante anónima (02C/ESTADO.md) — el CTA lleva a
 // /onboarding, nunca al checkout desde el hero.
 
-import { Moon, Home, Phone, Users, Compass } from 'lucide-react';
+import { Moon, Compass, RotateCcw, Wind, Clock } from 'lucide-react';
 import { Hero } from '@/components/landing/Hero';
 import { Problema } from '@/components/landing/Problema';
 import { Agitacion } from '@/components/landing/Agitacion';
@@ -20,9 +20,10 @@ import { Faq } from '@/components/landing/Faq';
 import { CtaFinal } from '@/components/landing/CtaFinal';
 import { FooterLegal } from '@/components/landing/FooterLegal';
 import { StickyCtaMobile } from '@/components/landing/ui';
+import { VinculoSimbolo } from '@/components/brand/simbolo';
 
 const CTA_HREF = '/onboarding';
-const CTA_LABEL = 'Comenzar mi test';
+const CTA_LABEL = 'Encontrar mi punto de partida';
 
 export default function LandingVinculo() {
   return (
@@ -30,19 +31,19 @@ export default function LandingVinculo() {
       {/* 1. HERO */}
       <Hero
         appName="Vínculo"
-        loginHref="/entrar"
-        h1Marked="Primero tú. [acento]Luego, nosotros.[/acento]"
-        subtitleMarked="Meditación y prácticas guiadas para volver a ti, y desde ahí, [b]a los demás[/b]"
+        logo={<VinculoSimbolo size={22} color="var(--text-primary)" />}
+        loginHref="/login"
+        h1Marked="Aprende a meditar y haz que sea [acento]tu hábito[/acento]"
+        subtitleMarked="Prácticas guiadas para volver a ti y descubrir [b]lo que cambia al ser constante[/b]"
         ctaLabel={CTA_LABEL}
         ctaHref={CTA_HREF}
         socialProof={<span>De la creadora de Mujer Divina</span>}
-        visualPlaceholderSugerencia="captura de tu Mapa de conexión ya generado"
+        visualPlaceholderSugerencia="captura de tu Mapa con tus primeras prácticas"
         visual={
-          // Captura REAL de la pantalla de resultado ya diseñada (App-Mapa.dc.html del
-          // paquete de la usuaria) — mockup honesto nivel 2 (19 §5), no recreado.
+          // Captura REAL de la pestaña Mapa con datos de ejemplo — mockup honesto (19 §5).
           <img
-            src="/mockups/mapa.png"
-            alt="Tu Mapa de conexión, con tus 5 vínculos"
+            src="/mockups/v3-mapa.png"
+            alt="Tu Mapa: una espiral que enciende un punto con cada práctica"
             width={390}
             height={844}
             className="h-auto w-full"
@@ -55,76 +56,65 @@ export default function LandingVinculo() {
         id="problema"
         titulo="¿Te suena?"
         preguntas={[
-          { icon: Moon, textoMarked: 'Pasas una tarde sola y sientes que te falta algo.' },
-          { icon: Home, textoMarked: 'Con tu familia, casi nunca hablas de lo que de verdad importa.' },
-          { icon: Phone, textoMarked: 'Nadie a quien llamar sin pensarlo dos veces.' },
-          { icon: Users, textoMarked: 'Sientes que no perteneces a ningún grupo.' },
-          { icon: Compass, textoMarked: 'Lo que haces día a día ya no te hace sentido.' },
+          { icon: Compass, textoMarked: 'Quieres meditar, pero no sabes por dónde empezar.' },
+          { icon: RotateCcw, textoMarked: 'Empiezas con ganas y a la semana lo dejas.' },
+          { icon: Wind, textoMarked: 'Cierras los ojos y tu mente no se calla.' },
+          { icon: Clock, textoMarked: 'Sientes que no te queda un rato para ti.' },
+          { icon: Moon, textoMarked: 'Pasas una tarde sola y sientes que algo falta.' },
         ]}
       />
 
       {/* 3. AGITACIÓN */}
       <Agitacion
         frases={[
-          'Cada mes que sigue igual son otros [acento]4 domingos vacíos[/acento] que no vuelven.',
-          'En un año son casi [b]50 domingos[/b] sintiendo que ya se te pasó el momento.',
-          'Otra app de match no lo arregla: [b]más conversaciones no es más conexión[/b].',
+          'Esperar a tener más tiempo suele ser [acento]no empezar nunca[/acento].',
+          'Cada intento a medias te hace creer que [b]meditar no es para ti[/b].',
+          'Otra lista enorme de audios no basta: [b]necesitas saber cuál sigue[/b].',
         ]}
         contraste={{
           labelHoy: 'Hoy',
-          hoy: 'El celular lleno de contactos y nadie a quien llamar.',
+          hoy: 'Meditaciones guardadas y ninguna constancia.',
           labelFuturo: 'En 6 meses, si nada cambia',
-          futuro: 'El mismo vacío — con 6 meses menos.',
+          futuro: 'Las mismas ganas de empezar, todavía pendientes.',
         }}
       />
 
       {/* 4. SOLUCIÓN */}
       <Solucion
-        tituloMarked="Tu Mapa, [acento]hecho con tus respuestas[/acento]"
-        mecanismo="tu Mapa de conexión"
-        bigIdeaMarked="No te falta fuerza de voluntad — te faltaba ver [b]dónde está tu vínculo más débil[/b]. Tu Mapa lo muestra, y tu Camino te lleva ahí, paso a paso."
+        tituloMarked="Un camino que [acento]se ve crecer[/acento]"
+        mecanismo="tu Mapa"
+        bigIdeaMarked="Quizá no te falta disciplina: te faltaba [b]saber qué sigue y ver lo que avanzas[/b]. Cada práctica enciende un punto nuevo en tu Mapa."
         pasos={[
-          { titulo: 'Respondes un test breve', detalle: '12 preguntas sobre cómo te vinculas hoy.' },
-          { titulo: 'Ves tu Mapa', detalle: 'Contigo, familia, amistad, comunidad y propósito — de un vistazo.' },
-          { titulo: 'Empiezas tu Camino', detalle: 'Una práctica diaria, etapa por etapa.' },
+          { titulo: 'Encuentras tu punto de partida', detalle: '7 preguntas sobre por qué quieres meditar y qué te frena.' },
+          { titulo: 'Haces tu práctica del día', detalle: 'Guiada y corta, con un espacio para escribir al terminar.' },
+          { titulo: 'Ves crecer tu Mapa', detalle: 'Cada práctica enciende un punto; cada vuelta suma una capa.' },
         ]}
         antesDespues={{
           labelAntes: 'Antes',
-          antes: 'Otra app, otro intento que se apaga a los tres mensajes.',
-          labelDespues: 'Después',
-          despues: 'Tu propio Mapa y una práctica diaria que te lleva a tu gente.',
+          antes: 'Volver a empezar de cero cada vez que lo retomas.',
+          labelDespues: 'Con Vínculo',
+          despues: 'Sabes cuál es tu práctica de hoy y ves lo que ya recorriste.',
         }}
       />
 
-      {/* 5. LA APP POR DENTRO — capturas REALES de las pantallas ya diseñadas por la
-          usuaria (App-Bienvenida/App-Mapa/App-Camino .dc.html) — mockup honesto nivel 2
-          (19 §5), no recreado. El resto de pantallas (Test, Hoy, Práctica) se agregan
-          cuando se rendericen en código (próximas capas del rebrand, ver ESTADO.md). */}
+      {/* 5. LA APP POR DENTRO — capturas REALES de las pantallas en código, con datos de ejemplo. */}
       <AppPorDentro
         tituloMarked="Tu proceso, [acento]paso a paso[/acento]"
         frames={[
-          { src: '/mockups/bienvenida.png', alt: 'Pantalla de bienvenida', label: 'Así empiezas' },
-          { src: '/mockups/mapa.png', alt: 'Tu Mapa de conexión', label: 'Tu Mapa de conexión' },
-          { src: '/mockups/camino.png', alt: 'Tu Camino, etapa por etapa', label: 'Tu Camino, etapa por etapa' },
+          { src: '/mockups/v3-bienvenida.png', alt: 'Pantalla de bienvenida de Vínculo', label: 'Así empiezas' },
+          { src: '/mockups/v3-camino.png', alt: 'Tu Camino, etapa por etapa', label: 'Tu Camino, etapa por etapa' },
+          { src: '/mockups/v3-mapa.png', alt: 'Tu Mapa en espiral', label: 'Tu Mapa que crece' },
         ]}
         ctaLabel={CTA_LABEL}
         ctaHref={CTA_HREF}
       />
 
       {/* 6. OFERTA — trial simplificado a 7 días para ambos planes (el kit no separa
-          trial por plan; decisión técnica anotada en ESTADO.md) */}
+          trial por plan; decisión técnica anotada en ESTADO.md). Sin "stack de valor":
+          no hay precios por separado que respalden un total tachado. */}
       <Oferta
         tituloMarked="Empieza gratis. Sigue por [acento]$0,15 al día[/acento]"
         trialDias={7}
-        stack={{
-          lineas: [
-            { resultado: 'Tu Mapa de conexión completo (12 meses)', valor: '$96' },
-            { resultado: 'Prácticas guiadas nuevas cada semana', valor: '$40' },
-            { resultado: 'Tu Plan de regreso si te alejas, sin culpa', valor: '$24' },
-          ],
-          totalTachado: '$160',
-          nota: 'Hoy: $4.17/mes (se cobra US$49.99/año)',
-        }}
         anual={{
           nombre: 'Anual',
           badge: 'MEJOR VALOR',
@@ -135,10 +125,10 @@ export default function LandingVinculo() {
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_HREF,
           features: [
-            'Tu Mapa completo, actualizado cada semana',
-            'Prácticas guiadas nuevas cada semana',
-            'Plan de regreso si te alejas, sin culpa',
-            'Protegido por la Garantía del Primer Mapa',
+            'Prácticas guiadas, empezando por la etapa Quietud',
+            'Tu Mapa, que crece con cada práctica',
+            'Tu Diario privado para escribir lo que descubres',
+            'Sin rachas que te castiguen si faltas un día',
             'Cancelas cuando quieras',
           ],
         }}
@@ -148,63 +138,72 @@ export default function LandingVinculo() {
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_HREF,
           features: [
-            'Tu Mapa completo, actualizado cada semana',
-            'Prácticas guiadas nuevas cada semana',
-            'Plan de regreso si te alejas, sin culpa',
-            'Protegido por la Garantía del Primer Mapa',
+            'Prácticas guiadas, empezando por la etapa Quietud',
+            'Tu Mapa, que crece con cada práctica',
+            'Tu Diario privado para escribir lo que descubres',
+            'Sin rachas que te castiguen si faltas un día',
             'Cancelas cuando quieras',
           ],
         }}
       />
 
-      {/* 7. GARANTÍA */}
+      {/* 7. GARANTÍA — coherente con /reembolsos y la garantía configurada en Hotmart. */}
       <Garantia
-        nombre="la Garantía del Primer Mapa"
-        condicionMarked="Si en 7 días tu Mapa no te muestra algo real sobre ti, escribes un correo y te devolvemos todo. Sin preguntas."
-        pisoLegal="Respaldada por la garantía Hotmart de 30 días"
+        nombre="Garantía de 30 días"
+        condicionMarked="Si pagas y Vínculo no es para ti, pides la devolución dentro de los 30 días. [b]Sin explicaciones largas[/b]."
+        pisoLegal="La devolución la procesa Hotmart"
       />
 
       {/* 8. FAQ */}
       <Faq
         items={[
           {
-            pregunta: '¿Esto es otro chatbot que me va a hacer sentir peor por hablarle a una máquina?',
+            pregunta: 'Nunca he meditado. ¿Es para mí?',
             respuestaMarked:
-              'No: no hay chatbot que finja ser tu amiga. Tu Mapa te muestra [b]tus propios vínculos[/b] — la meta es que necesites la app cada vez menos.',
+              'Sí. Empiezas por la etapa Quietud, con prácticas guiadas paso a paso. [b]No necesitas experiencia[/b].',
           },
           {
-            pregunta: 'Ya probé apps así y las abandono. ¿Por qué esta sería distinta?',
+            pregunta: 'Ya lo intenté y lo dejé. ¿Qué cambia aquí?',
             respuestaMarked:
-              'Las otras te dejan sola justo después del match. Vínculo es el después: una práctica diaria que te dice [b]qué hacer distinto[/b] para tu semana real.',
+              'Cada día sabes cuál es tu práctica y ves tu avance en el Mapa. Si un día no puedes, [b]retomas la misma, sin castigo[/b].',
           },
           {
-            pregunta: 'No tengo tiempo ni ganas de otra app que me pida "ser social" como tarea.',
-            respuestaMarked: 'No te manda a socializar. Empieza contigo, con prácticas de minutos, no de horas.',
+            pregunta: '¿Cuánto tiempo necesito?',
+            respuestaMarked: 'Las prácticas de la primera etapa duran [b]entre 3 y 15 minutos[/b].',
           },
           {
-            pregunta: '¿Y si no me funciona?',
+            pregunta: '¿Cuánto contenido hay hoy?',
             respuestaMarked:
-              'Tienes 7 días de prueba y la Garantía del Primer Mapa: [b]un correo y te devolvemos todo[/b].',
+              'Está abierta la primera etapa, [b]Quietud, con 7 prácticas[/b] que puedes volver a recorrer. Las siguientes se abren cuando estén listas.',
           },
           {
-            pregunta: '¿Es seguro pagar ahí?',
+            pregunta: '¿Es terapia?',
             respuestaMarked:
-              'El pago lo procesa Hotmart, usado por millones en Latinoamérica. Cancelas cuando quieras en un toque.',
+              'No. Vínculo es acompañamiento personal y [b]no reemplaza a un profesional[/b]. Si estás en un momento muy difícil, busca ayuda profesional.',
+          },
+          {
+            pregunta: '¿Y si no es para mí?',
+            respuestaMarked:
+              'Puedes cancelar en tus 7 días de prueba. Y si ya pagaste, tienes [b]30 días de garantía[/b].',
+          },
+          {
+            pregunta: '¿Cómo se paga?',
+            respuestaMarked: 'El pago lo procesa Hotmart. Cancelas cuando quieras desde tu cuenta de Hotmart.',
           },
         ]}
       />
 
-      {/* 9. CTA FINAL EMOCIONAL */}
+      {/* 9. CTA FINAL EMOCIONAL — aquí vive el lema de la marca. */}
       <CtaFinal
         h2Marked="Primero [acento]tú[/acento]"
-        futurePacingMarked="Un domingo cualquiera, sabes exactamente qué práctica te toca — y ya no se siente hueco."
+        futurePacingMarked="Una noche cualquiera te sientas, sabes cuál es tu práctica y ves un punto nuevo encenderse."
         ctaLabel={CTA_LABEL}
         ctaHref={CTA_HREF}
-        recap="Garantía del Primer Mapa · 7 días gratis"
-        psMarked="PS: Vínculo te muestra tu Mapa de conexión y te acompaña con un Camino de prácticas guiadas, etapa por etapa. Hoy entras gratis por 7 días, con la Garantía del Primer Mapa."
+        recap="7 días gratis · 30 días de garantía"
+        psMarked="PS: Empiezas con 7 preguntas y la semilla de tu Mapa. Después, una práctica guiada a la vez, con 7 días gratis para probarlo."
       />
 
-      {/* 10. FOOTER LEGAL — páginas legales pendientes: se crean con 47 antes de publicar (ESTADO.md) */}
+      {/* 10. FOOTER LEGAL */}
       <FooterLegal
         appName="Vínculo"
         soporteEmail="hola@vinculo.app"

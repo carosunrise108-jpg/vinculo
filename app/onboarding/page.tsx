@@ -132,7 +132,7 @@ function PantallaBienvenida({ onComenzar }: { onComenzar: () => void }) {
       <div className="relative z-10 mt-auto flex flex-col items-center gap-4 pb-10 text-center">
         <h1 className="text-[64px] leading-none [font-family:var(--font-display)]">Vínculo</h1>
         <p className="max-w-[280px] text-[17px] font-light leading-relaxed">
-          Aprende a meditar y haz que se vuelva tu hábito.
+          Aprende a meditar y haz que sea tu hábito.
         </p>
       </div>
       <div className="relative z-10 flex flex-col gap-3.5">

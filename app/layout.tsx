@@ -19,9 +19,9 @@ const hankenGrotesk = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Vínculo — Primero tú. Luego, nosotros.",
+  title: "Vínculo — Aprende a meditar y haz que sea tu hábito",
   description:
-    "Vínculo: meditación y prácticas guiadas para transformar la soledad en conexión.",
+    "Prácticas guiadas para aprender a meditar, sostenerlo y ver crecer tu Mapa.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
