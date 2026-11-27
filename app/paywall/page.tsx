@@ -11,25 +11,14 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { X, ShieldCheck, Lock } from 'lucide-react';
 import { Hairline } from '@/components/landing/ui';
 import { FondoFunnel, FunnelCta } from '@/components/funnel/ui';
-import { leerRespuestasTest } from '@/components/funnel/storage';
-import { calcularResultado, categoriaMasDebil, CATEGORIAS, type Categoria } from '@/lib/test-vinculo';
+import { leerRespuestasInicio } from '@/components/funnel/storage';
+import { FRASE_PLANES, motivoDe, type Motivo } from '@/lib/punto-de-partida';
 
 type PlanId = 'anual' | 'mensual';
-
-// Línea de pérdida (dolor real, FICHA-AVATAR.md) — una por categoría, eco de la
-// misma frase que ya vio en "¿Te suena?" de la landing, para que la pantalla de
-// planes se sienta escrita PARA su resultado, no genérica (50-DISENO-ONBOARDING-PAYWALL).
-const FRASE_PERDIDA: Record<Categoria, string> = {
-  contigo: 'Sin tu Mapa, sigues con tardes a solas sintiendo que te falta algo.',
-  familia: 'Sin tu Mapa, sigues sin hablar con tu familia de lo que de verdad importa.',
-  amistad: 'Sin tu Mapa, sigues sin nadie a quien llamar sin pensarlo dos veces.',
-  comunidad: 'Sin tu Mapa, sigues sintiendo que no perteneces a ningún grupo.',
-  proposito: 'Sin tu Mapa, sigues sin que lo que haces día a día te haga sentido.',
-};
 
 const PLANES = {
   anual: {
@@ -54,20 +43,15 @@ const CHECKOUT = {
 export default function Paywall() {
   const router = useRouter();
   const [plan, setPlan] = useState<PlanId>('anual');
-  const [nRespuestas, setNRespuestas] = useState(12);
-  const [categoriaDebil, setCategoriaDebil] = useState<Categoria>('contigo');
-  const [restaurarMsg, setRestaurarMsg] = useState(false);
+  // null = llegó sin hacer el recorrido: no se le atribuye un motivo que no eligió.
+  const [motivo, setMotivo] = useState<Motivo | null>(null);
   const [sinAcceso, setSinAcceso] = useState(false);
 
   useEffect(() => {
     // La compuerta de /app manda aquí a quien tiene cuenta pero no suscripción vigente.
     setSinAcceso(new URLSearchParams(window.location.search).has('sin_acceso'));
-    const r = leerRespuestasTest();
-    const n = Object.keys(r).length;
-    if (n > 0) {
-      setNRespuestas(n);
-      setCategoriaDebil(categoriaMasDebil(calcularResultado(r)).categoria);
-    }
+    const r = leerRespuestasInicio();
+    if (r.motivo) setMotivo(motivoDe(r));
   }, []);
 
   const seleccionado = PLANES[plan];
@@ -106,14 +90,11 @@ export default function Paywall() {
           {/* (2) Headline con el deseo real (acento recortado a 2-3 palabras) + inversión visible (costo hundido) */}
           <motion.div variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, visible: { opacity: 1, y: 0 } }}>
             <h1 className="text-balance text-[28px] font-bold leading-[1.15] text-[var(--text-primary)] [font-family:var(--font-display)]">
-              Tu Mapa para <span className="italic text-[var(--accent)]">{CATEGORIAS[categoriaDebil].nombre}</span> está listo
+              Tu camino para <span className="italic text-[var(--accent)]">aprender a meditar</span>
             </h1>
-            <p className="mt-2 text-[13px] text-[var(--text-secondary)]">
-              Hecho con tus {nRespuestas} respuestas.
+            <p className="mt-2 text-[14px] text-[var(--text-secondary)]">
+              {motivo ? FRASE_PLANES[motivo] : 'Tu primera práctica es de 5 minutos.'}
             </p>
-            {/* Línea de pérdida — dolor real de FICHA-AVATAR.md, atada a la categoría más
-             * débil del test (50-DISENO-ONBOARDING-PAYWALL): agita antes de pedir el pago. */}
-            <p className="mt-3 text-[13px] text-[var(--text-secondary)]">{FRASE_PERDIDA[categoriaDebil]}</p>
             {sinAcceso && (
               <p role="status" className="mt-4 rounded-[var(--radius-button)] bg-[color-mix(in_oklab,var(--accent-2)_35%,transparent)] p-3 text-[13px] text-[var(--text-primary)]">
                 Todavía no vemos una suscripción activa con tu correo. Elige tu plan para entrar — y si ya pagaste, escríbenos a hola@vinculo.app.
@@ -129,8 +110,8 @@ export default function Paywall() {
 
           {/* C4 — timeline del trial (el visual default de todo paywall CON trial) */}
           <motion.div variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, visible: { opacity: 1, y: 0 } }} className="flex flex-col gap-3 rounded-[var(--radius-card)] bg-[var(--surface)] p-4">
-            <TimelineItem activo index={0} label="Hoy — acceso completo" detalle="Todo tu Mapa, sin límites" />
-            <TimelineItem index={1} label="Día 7 — te avisamos" detalle="Correo antes de cualquier cobro" />
+            <TimelineItem activo index={0} label="Hoy — acceso completo" detalle="Tu Camino, tu Mapa y tu Diario" />
+            <TimelineItem index={1} label="Tus 7 días de prueba" detalle="Practica y decide con calma si sigues" />
             <TimelineItem
               ultimo
               index={2}
@@ -155,23 +136,10 @@ export default function Paywall() {
               Ahora no
             </button>
             <span aria-hidden="true">·</span>
-            <button type="button" onClick={() => setRestaurarMsg(true)} className="flex h-11 items-center px-2">
-              Restaurar compra
+            <button type="button" onClick={() => router.push('/login')} className="flex h-11 items-center px-2">
+              Ya compré
             </button>
           </motion.div>
-          <AnimatePresence>
-            {restaurarMsg && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: reduce ? 0 : 0.2 }}
-                className="-mt-4 text-center text-[13px] text-[var(--text-secondary)]"
-              >
-                Aún no encontramos una compra tuya con ese correo. Si ya pagaste, escríbenos y te ayudamos.
-              </motion.p>
-            )}
-          </AnimatePresence>
 
           {/* (9) Trust row */}
           <motion.div variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, visible: { opacity: 1, y: 0 } }} className="flex items-center justify-center gap-4 text-[13px] text-[var(--text-secondary)]">

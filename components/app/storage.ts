@@ -3,8 +3,7 @@
 // de negocio (paso de hoy, conteo, etapas por avance real — nunca por calendario).
 
 import { createClient } from '@/lib/supabase/client';
-import { leerRespuestasTest } from '@/components/funnel/storage';
-import { calcularResultado, categoriaMasDebil, type ResultadoCategoria } from '@/lib/test-vinculo';
+import { leerRespuestasInicio, KEY_INICIO } from '@/components/funnel/storage';
 import { practicasDeEtapa } from '@/lib/practicas';
 
 export interface Etapa {
@@ -200,7 +199,7 @@ export async function leerEntradasDiario(limite = 50): Promise<EntradaDiario[]> 
 }
 
 /**
- * Migra las respuestas del test de Vínculo (guardadas en localStorage ANTES del
+ * Migra las respuestas del recorrido de inicio (guardadas en localStorage ANTES del
  * login — Modelo 2A de 02C) a Supabase, una sola vez por usuario. Se llama al
  * entrar a /app recién logueado; si ya existe la fila o no hay nada que migrar,
  * no hace nada.
@@ -217,31 +216,14 @@ export async function migrarOnboardingSiHaceFalta(): Promise<void> {
     .maybeSingle();
   if (existente) return; // ya migrado
 
-  const respuestas = leerRespuestasTest();
+  const respuestas = leerRespuestasInicio();
   if (Object.keys(respuestas).length === 0) return;
 
   await supabase.from('onboarding_responses').upsert({ user_id: auth.user.id, respuestas });
 
   try {
-    window.localStorage.removeItem('vinculo_test_v1');
+    window.localStorage.removeItem(KEY_INICIO);
   } catch {
     // no crítico: ya migró a Supabase, que es la fuente de verdad desde ahora.
   }
 }
-
-/** Resultado del Mapa de conexión (5 categorías) desde Supabase, para la pestaña Mapa. */
-export async function leerResultadoMapa(): Promise<ResultadoCategoria[] | null> {
-  const supabase = createClient();
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return null;
-
-  const { data } = await supabase
-    .from('onboarding_responses')
-    .select('respuestas')
-    .eq('user_id', auth.user.id)
-    .maybeSingle();
-  if (!data || !data.respuestas || Object.keys(data.respuestas).length === 0) return null;
-  return calcularResultado(data.respuestas as Record<string, number>);
-}
-
-export { categoriaMasDebil };

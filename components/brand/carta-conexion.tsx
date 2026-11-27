@@ -1,14 +1,13 @@
 'use client';
 
-// La carta íntima del Mapa (por qué conectar + beneficios + invitación) — compartida entre
-// el resultado del test (/onboarding) y la pestaña Mapa de /app.
+// La carta íntima del resultado del recorrido de inicio (por qué meditar + lo que se practica
+// + invitación), en tono de diario.
 
 import { Check } from 'lucide-react';
-import { CARTAS, POR_QUE_CONECTAR } from '@/lib/cartas-conexion';
-import type { Categoria } from '@/lib/test-vinculo';
+import { CARTAS, POR_QUE_MEDITAR, type Motivo } from '@/lib/punto-de-partida';
 
-export function CartaConexion({ categoria }: { categoria: Categoria }) {
-  const carta = CARTAS[categoria];
+export function CartaConexion({ motivo }: { motivo: Motivo }) {
+  const carta = CARTAS[motivo];
   return (
     <article className="flex flex-col gap-4 rounded-[var(--radius-card)] bg-[var(--surface)] p-5 shadow-[var(--shadow-1)]">
       <span className="text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--text-secondary)]">
@@ -19,11 +18,11 @@ export function CartaConexion({ categoria }: { categoria: Categoria }) {
       </h2>
 
       <p className="text-[15px] leading-relaxed text-[var(--text-secondary)]">{carta.porQue}</p>
-      <p className="text-[15px] leading-relaxed text-[var(--text-secondary)]">{POR_QUE_CONECTAR}</p>
+      <p className="text-[15px] leading-relaxed text-[var(--text-secondary)]">{POR_QUE_MEDITAR}</p>
 
       <div className="flex flex-col gap-3">
         <span className="text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--text-secondary)]">
-          Lo que puede cambiar
+          Lo que vas a practicar
         </span>
         <ul className="flex flex-col gap-3">
           {carta.beneficios.map((b) => (

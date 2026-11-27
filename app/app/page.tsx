@@ -5,8 +5,8 @@
 // notificaciones y cerrar sesión— vive ahora en Diario). Práctica NO es una pestaña:
 // se abre desde el paso de hoy (pantalla completa, modo oscuro "Amanecer").
 //
-// Datos: Supabase real (Sesión 6). El Mapa de conexión se lee de onboarding_responses
-// (respuestas del test nuevo, ver components/app/storage.ts → leerResultadoMapa).
+// Datos: Supabase real (Sesión 6). El Mapa se dibuja con el avance (app_progreso).
+// (el recorrido de inicio se sube con components/app/storage.ts → migrarOnboardingSiHaceFalta).
 
 import { useEffect, useRef, useState } from 'react';
 import {

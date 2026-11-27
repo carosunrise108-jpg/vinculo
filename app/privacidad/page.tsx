@@ -18,7 +18,7 @@ export default function Privacidad() {
       <Seccion titulo="Qué datos guardamos">
         <ul className="list-disc pl-5">
           <li>Tu correo y tu nombre (cuando compras o entras con Google).</li>
-          <li>Tus respuestas al test del Mapa de conexión y el resultado.</li>
+          <li>Tus respuestas del recorrido de inicio (por qué quieres meditar, tu momento y cómo te sientes).</li>
           <li>Tu avance en el Camino: etapa, vuelta, prácticas hechas y los días en que las hiciste.</li>
           <li>Lo que escribes en tu Diario.</li>
           <li>El estado de tu suscripción (activa, en prueba, cancelada…). Los datos de tu tarjeta nunca pasan por nosotras: los maneja Hotmart.</li>

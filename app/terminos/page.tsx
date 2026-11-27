@@ -12,7 +12,7 @@ export default function Terminos() {
     >
       <Seccion titulo="Qué es Vínculo">
         <p>
-          Una aplicación de acompañamiento personal: un Mapa de conexión, un Camino de prácticas guiadas (audios, escritura y ejercicios) y un Diario. Es un espacio de bienestar y autoconocimiento.
+          Una aplicación de acompañamiento personal para aprender a meditar: un Mapa que crece con tu práctica, un Camino de prácticas guiadas (audios, escritura y ejercicios) y un Diario. Es un espacio de bienestar y autoconocimiento.
         </p>
         <p>
           <strong>No es terapia, ni un servicio médico o psicológico, y no reemplaza a un profesional.</strong> Lee el <Link href="/aviso-importante" className="underline underline-offset-4">aviso importante</Link>.
