@@ -8,7 +8,7 @@
 // Modelo de monetización: MODELO 2, variante anónima (02C/ESTADO.md) — el CTA lleva a
 // /onboarding, nunca al checkout desde el hero.
 
-import { Moon, Compass, RotateCcw, Wind, Clock } from 'lucide-react';
+import { Compass, RotateCcw, Wind, Clock } from 'lucide-react';
 import { Hero } from '@/components/landing/Hero';
 import { Problema } from '@/components/landing/Problema';
 import { Agitacion } from '@/components/landing/Agitacion';
@@ -60,7 +60,6 @@ export default function LandingVinculo() {
           { icon: RotateCcw, textoMarked: 'Empiezas con ganas y a la semana lo dejas.' },
           { icon: Wind, textoMarked: 'Cierras los ojos y tu mente no se calla.' },
           { icon: Clock, textoMarked: 'Sientes que no te queda un rato para ti.' },
-          { icon: Moon, textoMarked: 'Pasas una tarde sola y sientes que algo falta.' },
         ]}
       />
 
