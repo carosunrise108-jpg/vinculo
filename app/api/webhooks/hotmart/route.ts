@@ -37,7 +37,7 @@ async function logWebhook(admin: Admin, row: { event_id?: string; type?: string;
 // ── TEMPORAL (borrar tras verificar el formato real de Hotmart — ver ESTADO.md) ──
 // Guarda la FORMA del evento sin datos personales, para ajustar la detección de plan mensual/anual
 // y el evento de inicio de prueba. Redacta correo, nombres, teléfono, documento, dirección e IP.
-const CLAVES_PII = /^(email|first_name|last_name|phone|phone_number|phone_checkout_number|document|document_type|address|zip_code|ip|checkout_phone|cell|number|complement|city|state|country|neighborhood|street)$/i;
+const CLAVES_PII = /^(email|first_name|last_name|phone|phone_number|phone_checkout_number|buyer_ip|document|document_type|address|zip_code|ip|checkout_phone|cell|number|complement|city|state|country|neighborhood|street)$/i;
 
 function redactar(valor: unknown, padre = ''): unknown {
   if (Array.isArray(valor)) return valor.map((v) => redactar(v, padre));
@@ -146,7 +146,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ received: true, ignored: event });
   }
 
-  const newStatus = statusForEvent(event);
+  const newStatus = statusForEvent(event, payload.data?.purchase?.price?.value);
   if (!newStatus) return NextResponse.json({ received: true, ignored: event }); // evento que no nos interesa, 200
 
   if (!email) {
@@ -162,7 +162,13 @@ export async function POST(req: NextRequest) {
   }
 
   const payloadHash = crypto.createHash('sha256').update(rawBody).digest('hex');
-  const accessUntil = newStatus === 'cancelled' ? (payload.data?.subscription?.date_next_charge ?? null) : null;
+  // Fecha hasta la que está cubierta. Hotmart la manda en milisegundos y en lugares distintos
+  // según el evento. PURCHASE_COMPLETE llega semanas después con la fecha vieja: no se usa.
+  const proximoCobro =
+    event === 'PURCHASE_APPROVED' || newStatus === 'cancelled'
+      ? (payload.data?.date_next_charge ?? payload.data?.subscription?.date_next_charge ?? payload.data?.purchase?.date_next_charge)
+      : undefined;
+  const accessUntil = proximoCobro ? new Date(proximoCobro).toISOString() : null;
   const graceEndsAt = newStatus === 'past_due' ? new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString() : null;
 
   const { data, error } = await admin.rpc('apply_hotmart_event', {
