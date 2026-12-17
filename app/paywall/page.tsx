@@ -103,7 +103,7 @@ export default function Paywall() {
             </p>
             {sinAcceso && (
               <p role="status" className="mt-4 rounded-[var(--radius-button)] bg-[color-mix(in_oklab,var(--accent-2)_35%,transparent)] p-3 text-[13px] text-[var(--text-primary)]">
-                Todavía no vemos una suscripción activa con tu correo. Elige tu plan para entrar — y si ya pagaste, escríbenos a hola@vinculo.app.
+                Todavía no vemos una suscripción activa con tu correo. Elige tu plan para entrar — y si ya pagaste, escríbenos a soportevinculo@gmail.com.
               </p>
             )}
           </motion.div>

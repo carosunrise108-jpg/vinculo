@@ -209,7 +209,7 @@ export default function LandingVinculo() {
       {/* 10. FOOTER LEGAL */}
       <FooterLegal
         appName="Vínculo"
-        soporteEmail="hola@vinculo.app"
+        soporteEmail="soportevinculo@gmail.com"
         enlaces={[
           { label: 'Privacidad', href: '/privacidad' },
           { label: 'Términos y Condiciones', href: '/terminos' },

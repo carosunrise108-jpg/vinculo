@@ -20,6 +20,7 @@ export default function Privacidad() {
           <li>Tu correo y tu nombre (cuando compras o entras con Google).</li>
           <li>Tus respuestas del recorrido de inicio (por qué quieres meditar, tu momento y cómo te sientes).</li>
           <li>Tu avance en el Camino: etapa, vuelta, prácticas hechas y los días en que las hiciste.</li>
+          <li>Los días en que haces una respiración, con qué ritmo y cuánto tiempo.</li>
           <li>Lo que escribes en tu Diario.</li>
           <li>El estado de tu suscripción (activa, en prueba, cancelada…). Los datos de tu tarjeta nunca pasan por nosotras: los maneja Hotmart.</li>
         </ul>
@@ -38,6 +39,7 @@ export default function Privacidad() {
           <li><strong>Hotmart</strong> — cobra la suscripción y nos avisa si está activa, cancelada o reembolsada.</li>
           <li><strong>Google</strong> — solo si eliges entrar con tu cuenta de Google.</li>
         </ul>
+        <p>Para mostrarte los precios en tu moneda miramos el país desde el que te conectas. No lo guardamos.</p>
         <p>Estos servicios pueden procesar datos en servidores fuera de tu país. Los usamos porque ofrecen medidas de seguridad estándar de la industria.</p>
       </Seccion>
 

@@ -4,9 +4,9 @@ import type { ReactNode } from 'react';
 // Datos del responsable: se completan una sola vez aquí y se reflejan en las 4 páginas legales.
 // PENDIENTE de la dueña (ver ESTADO.md): nombre o razón social, país y correo de contacto reales.
 export const RESPONSABLE = {
-  nombre: 'Angie Carolina (titular de Vínculo)',
+  nombre: 'Angie Carolina Pereira Melo (titular de Vínculo)',
   pais: 'Colombia',
-  correo: 'hola@vinculo.app',
+  correo: 'soportevinculo@gmail.com',
 };
 
 export const ULTIMA_ACTUALIZACION = '4 de noviembre de 2026';

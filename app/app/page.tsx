@@ -724,7 +724,7 @@ export function PantallaDiario({
           </button>
         </li>
         <a
-          href="mailto:hola@vinculo.app"
+          href="mailto:soportevinculo@gmail.com"
           className="flex items-center gap-3 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]"
         >
           <IconChip icon={MessageCircle} />
