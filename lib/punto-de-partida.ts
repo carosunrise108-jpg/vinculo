@@ -28,7 +28,7 @@ export const PREGUNTAS: Pregunta[] = [
     opciones: [
       { valor: 'mente', label: 'Mi mente no para' },
       { valor: 'descanso', label: 'Necesito bajar el ritmo' },
-      { valor: 'sola', label: 'Quiero sentirme bien estando sola' },
+      { valor: 'sola', label: 'Quiero sentirme bien a solas' },
       { valor: 'emociones', label: 'Quiero entender lo que siento' },
     ],
   },
@@ -67,8 +67,8 @@ export const PREGUNTAS: Pregunta[] = [
   },
   {
     id: 'voz',
-    texto: 'Cuando algo te sale mal, ¿cómo te hablas a ti misma?',
-    acento: '¿cómo te hablas a ti misma?',
+    texto: 'Cuando algo te sale mal, ¿cómo te hablas?',
+    acento: '¿cómo te hablas?',
     opciones: [
       { valor: 'paciencia', label: 'Con paciencia, como a alguien que quiero' },
       { valor: 'mezcla', label: 'A veces duro, a veces suave' },
@@ -151,7 +151,7 @@ export const CARTAS: Record<Motivo, Carta> = {
       'Tener la respiración como un lugar al que regresar.',
       'Un momento del día que no le pertenece a la lista de pendientes.',
     ],
-    invitacion: 'Querida tú: no tienes que callar nada. Solo siéntate un rato conmigo.',
+    invitacion: 'Para ti: no tienes que callar nada. Solo siéntate un rato conmigo.',
   },
   descanso: {
     titulo: 'Para bajar el ritmo',
@@ -162,29 +162,29 @@ export const CARTAS: Record<Motivo, Carta> = {
       'Notar dónde estás cargando el día en el cuerpo y soltar lo que puedas.',
       'Cerrar o abrir tu día con intención.',
     ],
-    invitacion: 'Querida tú: ya hiciste bastante. Este rato no se tiene que ganar.',
+    invitacion: 'Para ti: ya hiciste bastante. Este rato no se tiene que ganar.',
   },
   sola: {
     titulo: 'Para volver a ti',
     porQue:
-      'A veces la soledad que más pesa no es la de estar sin gente, sino la de sentirse lejos de una misma. Meditar es una forma de acompañarte, sin llenar el silencio con ruido.',
+      'A veces la soledad que más pesa no es la de estar sin gente, sino la de sentirse lejos de tu propia compañía. Meditar es una forma de acompañarte, sin llenar el silencio con ruido.',
     beneficios: [
       'Practicar estar a solas sin salir corriendo a distraerte.',
       'Escuchar lo que sientes y lo que de verdad quieres.',
       'Ir conociendo tu propia compañía, a tu ritmo.',
     ],
-    invitacion: 'Querida tú: hay alguien que te está esperando, y eres tú. Aquí te acompaño.',
+    invitacion: 'Para ti: hay alguien que te está esperando, y eres tú. Aquí te acompaño.',
   },
   emociones: {
     titulo: 'Para escuchar lo que sientes',
     porQue:
-      'Muchas aprendimos a seguir adelante sin preguntarnos cómo estamos. Antes de entender una emoción hay que poder quedarse un momento con ella, con curiosidad y sin juzgarte.',
+      'Muchas veces aprendimos a seguir adelante sin preguntarnos cómo estamos. Antes de entender una emoción hay que poder quedarse un momento con ella, con curiosidad y sin juzgarte.',
     beneficios: [
       'Hacer una pausa antes de reaccionar.',
       'Ponerle nombre a lo que hay en ti y escribirlo en tu Diario.',
       'Tratarte con más paciencia cuando lo que sientes es incómodo.',
     ],
-    invitacion: 'Querida tú: todo lo que sientes puede llegar aquí. Vamos despacio.',
+    invitacion: 'Para ti: todo lo que sientes puede llegar aquí. Vamos despacio.',
   },
 };
 

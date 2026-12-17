@@ -990,7 +990,7 @@ export function PantallaPractica({
                   onClick={() => setFase('practica')}
                   className="mt-8 flex h-[52px] w-full items-center justify-center rounded-[var(--radius-pill)] bg-[var(--text-primary)] text-[16px] font-semibold text-[var(--surface)] [touch-action:manipulation]"
                 >
-                  Estoy lista
+                  Quiero empezar
                 </button>
               </>
             )}

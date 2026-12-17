@@ -16,7 +16,7 @@ export default function AvisoImportante() {
 
       <Seccion titulo="Si te sientes mal de verdad">
         <p>
-          Si tienes pensamientos de hacerte daño, o sientes que no puedes más, busca ayuda ahora: habla con una persona de confianza, acude a urgencias o llama a la línea de atención en crisis de tu país. No tienes que pasar por esto sola.
+          Si tienes pensamientos de hacerte daño, o sientes que no puedes más, busca ayuda ahora: habla con una persona de confianza, acude a urgencias o llama a la línea de atención en crisis de tu país. No tienes que pasar por esto a solas.
         </p>
         <ul className="list-disc pl-5">
           <li>Colombia: Línea 106 (salud mental, Bogotá) o 123.</li>

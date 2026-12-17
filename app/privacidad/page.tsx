@@ -22,7 +22,7 @@ export default function Privacidad() {
           <li>Tu avance en el Camino: etapa, vuelta, prácticas hechas y los días en que las hiciste.</li>
           <li>Los días en que haces una respiración, con qué ritmo y cuánto tiempo.</li>
           <li>Lo que escribes en tu Diario.</li>
-          <li>El estado de tu suscripción (activa, en prueba, cancelada…). Los datos de tu tarjeta nunca pasan por nosotras: los maneja Hotmart.</li>
+          <li>El estado de tu suscripción (activa, en prueba, cancelada…). Los datos de tu tarjeta nunca pasan por Vínculo: los maneja Hotmart.</li>
         </ul>
       </Seccion>
 

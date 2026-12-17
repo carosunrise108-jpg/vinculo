@@ -133,7 +133,7 @@ Ahora fíjate en algo curioso: entre un sonido y otro hay un pedacito de silenci
 
 Todo lo que suena viene y se va. Igual que lo que sientes. Igual que lo que piensas. Y tú puedes quedarte aquí, escuchando. [pausa 20 s]
 
-Vamos a cerrar. Respira hondo una vez. [pausa 5 s] Despacio, vuelve a la habitación. Abre los ojos cuando estés lista. [pausa 3 s]
+Vamos a cerrar. Respira hondo una vez. [pausa 5 s] Despacio, vuelve a la habitación. Abre los ojos cuando quieras. [pausa 3 s]
 
 Gracias por escuchar. Hasta mañana.
 
@@ -212,7 +212,7 @@ Durante estos quince minutos no vas a hacer nada productivo. No tienes que medit
 
 Puede que aparezca inquietud. Puede que aparezca un vacío. Puede que aparezca calma, o tristeza, o cansancio. Todo eso es información, no es un problema. [pausa 5 s]
 
-Cuando algo aparezca, ponle un nombre suave: "inquietud", "vacío", "cansancio". Y quédate un instante con eso, como quien acompaña a una amiga. [pausa 5 s]
+Cuando algo aparezca, ponle un nombre suave: "inquietud", "vacío", "cansancio". Y quédate un instante con eso, como quien acompaña a alguien querido. [pausa 5 s]
 
 Si te llega el impulso de huir, de buscar algo para tapar, nota ese impulso. No tienes que obedecerlo. [pausa 4 s]
 
@@ -235,7 +235,7 @@ Te acompaño. Hasta mañana.
 
 **Para escribir en tu Diario:** *"Estar a solas hoy se sintió…"*
 
-> **Nota de seguridad para la pantalla de después:** *Si lo que apareció fue muy pesado o te asustó, no tienes que llevarlo sola. Habla con alguien de confianza o consulta las líneas de ayuda de tu país en la app.*
+> **Nota de seguridad para la pantalla de después:** *Si lo que apareció fue muy pesado o te asustó, no tienes que cargarlo por tu cuenta. Habla con alguien de confianza o consulta las líneas de ayuda de tu país en la app.*
 
 ---
 
@@ -253,7 +253,7 @@ No son "malos": son maneras de cuidarte que aprendiste. Hoy solo vas a mirarlos 
 Hoy no hay nada que arreglar. Solo vas a observar, con cariño. [pausa 3 s] Respira hondo una vez. [pausa 5 s] Y responde en tu Diario, sin pensarlo demasiado. Lo primero que llegue está bien.
 
 **Preguntas para escribir (en pantalla):**
-1. Cuando me siento sola o vacía, ¿qué suelo hacer enseguida?
+1. Cuando siento soledad o vacío, ¿qué suelo hacer enseguida?
 2. ¿Qué app, hábito o costumbre uso para no sentir eso?
 3. ¿Qué estaba sintiendo justo antes de buscarlo?
 4. ¿Qué me da ese hábito a corto plazo? ¿Y qué me quita?
@@ -296,7 +296,7 @@ Pon una mano en tu corazón, si quieres. Y dile a esa persona que lleva todo el 
 
 Esta primera etapa no se termina: se puede volver a ella cada vez que lo necesites, y cada vez será un poquito más profunda. La quietud es un lugar al que siempre puedes volver. [pausa 8 s]
 
-Cuando estés lista, la siguiente etapa se llama Presencia. Ahí aprenderás a notar lo que sientes, sin apurarte a cambiarlo. Pero no hay prisa: puedes quedarte en Quietud todo el tiempo que quieras. [pausa 6 s]
+Cuando quieras, la siguiente etapa se llama Presencia. Ahí aprenderás a notar lo que sientes, sin apurarte a cambiarlo. Pero no hay prisa: puedes quedarte en Quietud todo el tiempo que quieras. [pausa 6 s]
 
 Respira hondo una vez más. [pausa 5 s] Mueve los dedos. Abre los ojos cuando quieras.
 
@@ -307,7 +307,7 @@ Estoy contigo. Gracias por llegar hasta aquí.
 - ¿Cuál fue tu práctica favorita y por qué?
 - ¿Qué quieres llevarte de la Quietud a tus días normales?
 
-**Para escribir en tu Diario (carta a ti misma):** *"Querida yo: esta semana descubrí que…"*
+**Para escribir en tu Diario (carta para ti):** *"Para mí: esta semana descubrí que…"*
 
 ---
 

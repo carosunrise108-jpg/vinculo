@@ -33,7 +33,7 @@ export const NOTA_NO_TERAPIA =
   'Vínculo es un espacio de acompañamiento personal. No es terapia ni reemplaza a un profesional. Si estás pasando por un momento muy difícil, busca apoyo profesional: en la app tienes líneas de ayuda de tu país.';
 
 const NOTA_PRACTICA_INTENSA =
-  'Si lo que apareció fue muy pesado o te asustó, no tienes que llevarlo sola. Habla con alguien de confianza o consulta las líneas de ayuda de tu país.';
+  'Si lo que apareció fue muy pesado o te asustó, no tienes que cargarlo por tu cuenta. Habla con alguien de confianza o consulta las líneas de ayuda de tu país.';
 
 export const PRACTICAS: Practica[] = [
   {
@@ -156,7 +156,7 @@ export const PRACTICAS: Practica[] = [
     ],
     audios: [{ clave: 'quietud-06-intro', etiqueta: 'Introducción' }],
     escribir: [
-      'Cuando me siento sola o vacía, ¿qué suelo hacer enseguida?',
+      'Cuando siento soledad o vacío, ¿qué suelo hacer enseguida?',
       '¿Qué app, hábito o costumbre uso para no sentir eso?',
       '¿Qué estaba sintiendo justo antes de buscarlo?',
       '¿Qué me da ese hábito a corto plazo? ¿Y qué me quita?',
@@ -185,7 +185,7 @@ export const PRACTICAS: Practica[] = [
       '¿Cuál fue tu práctica favorita y por qué?',
       '¿Qué quieres llevarte de la Quietud a tus días normales?',
     ],
-    diarioInicio: 'Querida yo: esta semana descubrí que…',
+    diarioInicio: 'Para mí: esta semana descubrí que…',
   },
 
   // ───────── Etapa 2 · PRESENCIA (fuente: docs/contenido/presencia-guiones.md) ─────────
@@ -286,15 +286,15 @@ export const PRACTICAS: Practica[] = [
     tipo: 'escritura',
     duracion: '4 min',
     antes: [
-      'Todas tenemos pensamientos que dan vueltas: "no soy suficiente", "nadie me busca", "debería estar mejor". Se repiten tanto que parecen verdades.',
+      'Todos tenemos pensamientos que dan vueltas: "no soy suficiente", "nadie me busca", "debería estar mejor". Se repiten tanto que parecen verdades.',
       'Hoy no vas a discutir con ellos. Solo vas a observarlos, como quien mira pasar autos desde la ventana.',
     ],
     audios: [{ clave: 'presencia-05-intro', etiqueta: 'Introducción' }],
     escribir: [
       '¿Qué pensamiento se repite mucho en mi cabeza últimamente?',
-      '¿Cuándo aparece con más fuerza (de noche, estando sola, después de ver redes…)?',
+      '¿Cuándo aparece con más fuerza (de noche, a solas, después de ver redes…)?',
       '¿Cómo me hace sentir cuando le creo del todo?',
-      'Si una amiga muy querida me dijera ese mismo pensamiento sobre sí misma, ¿qué le contestaría?',
+      'Si alguien a quien quiero mucho me dijera ese mismo pensamiento sobre su propia vida, ¿qué le contestaría?',
     ],
     despues: [
       'Léelo en voz baja. ¿Qué parte de ese pensamiento es un hecho y qué parte es una interpretación?',
@@ -310,7 +310,7 @@ export const PRACTICAS: Practica[] = [
     tipo: 'audio',
     duracion: '5 min',
     antes: [
-      'Muchas veces tratamos a los demás con más ternura que a nosotras mismas.',
+      'Muchas veces tratamos a los demás con más ternura que a nuestra propia persona.',
       'Esta práctica es un ejercicio de bondad: repetir frases amables hacia ti, como las que le dirías a alguien que quieres mucho. Puede sentirse raro al principio, y está bien.',
     ],
     audios: [{ clave: 'presencia-06', etiqueta: 'Bondad hacia mí' }],
@@ -338,7 +338,7 @@ export const PRACTICAS: Practica[] = [
       '¿Qué práctica de Presencia quieres llevarte a tu día a día?',
       '¿Qué le dirías hoy a la persona que empezó esta etapa?',
     ],
-    diarioInicio: 'Querida yo: en Presencia descubrí que…',
+    diarioInicio: 'Para mí: en Presencia descubrí que…',
   },
 ];
 
