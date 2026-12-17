@@ -150,6 +150,41 @@ export async function registrarPasoHoy(estado: EstadoPaso): Promise<ResultadoChe
   };
 }
 
+// ── RESPIRACIÓN: cuenta los días respirados; no enciende puntos en el Mapa ──
+
+export interface ResumenRespiracion {
+  dias: number; // días distintos ANTES de hoy + hoy si ya respiró
+  hoy: boolean;
+}
+
+function diaLocal(d = new Date()): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export async function leerRespiraciones(): Promise<ResumenRespiracion> {
+  const supabase = createClient();
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return { dias: 0, hoy: false };
+  const { data } = await supabase
+    .from('respiraciones')
+    .select('dia')
+    .eq('user_id', auth.user.id)
+    .order('dia', { ascending: false })
+    .limit(500);
+  const dias = new Set((data ?? []).map((f) => f.dia as string));
+  return { dias: dias.size, hoy: dias.has(diaLocal()) };
+}
+
+export async function guardarRespiracion(tecnica: string, segundos: number): Promise<boolean> {
+  const supabase = createClient();
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return false;
+  const { error } = await supabase
+    .from('respiraciones')
+    .insert({ user_id: auth.user.id, dia: diaLocal(), tecnica, segundos });
+  return !error;
+}
+
 // ── DIARIO: lo que la persona escribe después de cada práctica (privado por usuaria, RLS) ──
 
 export interface EntradaDiario {

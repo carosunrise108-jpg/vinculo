@@ -21,11 +21,14 @@ import { CtaFinal } from '@/components/landing/CtaFinal';
 import { FooterLegal } from '@/components/landing/FooterLegal';
 import { StickyCtaMobile } from '@/components/landing/ui';
 import { VinculoSimbolo } from '@/components/brand/simbolo';
+import { usePrecios } from '@/components/usePrecios';
 
 const CTA_HREF = '/onboarding';
 const CTA_LABEL = 'Encontrar mi punto de partida';
 
 export default function LandingVinculo() {
+  const precios = usePrecios();
+
   return (
     <div className="min-h-dvh bg-[var(--bg)] text-[var(--text-primary)] [font-family:var(--font-body)]">
       {/* 1. HERO */}
@@ -112,15 +115,15 @@ export default function LandingVinculo() {
           trial por plan; decisión técnica anotada en ESTADO.md). Sin "stack de valor":
           no hay precios por separado que respalden un total tachado. */}
       <Oferta
-        tituloMarked="Empieza gratis. Sigue por [acento]$0,15 al día[/acento]"
+        tituloMarked={`Empieza gratis. Sigue por [acento]${precios.porDia} al día[/acento]`}
         trialDias={7}
         anual={{
           nombre: 'Anual',
           badge: 'MEJOR VALOR',
-          precioMes: '$4.17',
-          totalAnual: 'Se cobra US$49.99/año',
+          precioMes: precios.anualPorMes,
+          totalAnual: precios.totalAnual,
           ahorro: 'Más de la mitad de descuento vs. mensual',
-          descomposicionDia: 'menos de $0.15 al día',
+          descomposicionDia: precios.nota ?? 'menos de $0.15 al día',
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_HREF,
           features: [
@@ -133,7 +136,8 @@ export default function LandingVinculo() {
         }}
         mensual={{
           nombre: 'Mensual',
-          precioMes: '$8.99',
+          precioMes: precios.mensual,
+          descomposicionDia: precios.nota ?? undefined,
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_HREF,
           features: [

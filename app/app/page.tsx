@@ -19,7 +19,7 @@ import {
   useTransform,
   type Variants,
 } from 'motion/react';
-import { Bell, Check, Compass, Home as HomeIcon, Lock, LogOut, Map as MapIcon, MessageCircle, NotebookText, Pause, Play, X } from 'lucide-react';
+import { Bell, Check, Compass, Home as HomeIcon, Lock, LogOut, Map as MapIcon, MessageCircle, NotebookText, Pause, Play, Wind, X } from 'lucide-react';
 import { Hairline, IconChip } from '@/components/landing/ui';
 import { VinculoSimbolo } from '@/components/brand/simbolo';
 import { MapaProgreso, LeyendaEtapas, resumenProgreso } from '@/components/brand/mapa-progreso';
@@ -33,7 +33,12 @@ import {
   type EntradaDiario,
   type EstadoPaso,
   type RegistroApp,
+  leerRespiraciones,
+  guardarRespiracion,
+  type ResumenRespiracion,
 } from '@/components/app/storage';
+import { PantallaRespiracion } from '@/components/app/Respiracion';
+import { minutosSugeridos } from '@/lib/respiracion';
 import {
   ETAPAS_DISPONIBLES,
   NOTA_NO_TERAPIA,
@@ -110,6 +115,8 @@ export default function AppVinculo() {
   const [errorGuardado, setErrorGuardado] = useState(false);
   const [ultimoIntento, setUltimoIntento] = useState<EstadoPaso | null>(null);
   const [celebrando, setCelebrando] = useState<string | null>(null);
+  const [respirando, setRespirando] = useState(false);
+  const [respiro, setRespiro] = useState<ResumenRespiracion>({ dias: 0, hoy: false });
 
   useEffect(() => {
     (async () => {
@@ -122,6 +129,7 @@ export default function AppVinculo() {
       await migrarOnboardingSiHaceFalta();
       setRegistro(await leerRegistro());
       setEntradas(await leerEntradasDiario());
+      setRespiro(await leerRespiraciones());
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -142,6 +150,20 @@ export default function AppVinculo() {
       setTimeout(() => setCelebrando(null), 4600);
     }
   };
+
+  if (respirando) {
+    return (
+      <PantallaRespiracion
+        diasRespirados={respiro.dias - (respiro.hoy ? 1 : 0)}
+        onGuardar={async (tecnica, segundos) => {
+          const ok = await guardarRespiracion(tecnica, segundos);
+          if (ok) setRespiro(await leerRespiraciones());
+          return ok;
+        }}
+        onCerrar={() => setRespirando(false)}
+      />
+    );
+  }
 
   if (practicaAbierta && practica && registro) {
     return (
@@ -202,6 +224,8 @@ export default function AppVinculo() {
                 onReintentar={() => ultimoIntento && elegirCheckin(ultimoIntento)}
                 onEmpezarPractica={() => setPracticaAbierta(true)}
                 onVerCamino={() => setTab('camino')}
+                respiro={respiro}
+                onRespirar={() => setRespirando(true)}
               />
             )}
             {tab === 'camino' && <PantallaCamino registro={registro} />}
@@ -300,6 +324,8 @@ export function PantallaHoy({
   onReintentar,
   onEmpezarPractica,
   onVerCamino,
+  respiro,
+  onRespirar,
 }: {
   fecha: string;
   saludo: string;
@@ -311,6 +337,8 @@ export function PantallaHoy({
   onReintentar: () => void;
   onEmpezarPractica: () => void;
   onVerCamino: () => void;
+  respiro: ResumenRespiracion;
+  onRespirar: () => void;
 }) {
   if (!registro) {
     // ── LOADING: skeleton que espeja la forma real (32/49 §8) ──
@@ -418,7 +446,30 @@ export function PantallaHoy({
         </div>
       </motion.section>
 
-      <motion.section variants={item} className="mt-6">
+      <motion.section variants={item} aria-label="Respirar" className="mt-6">
+        <button
+          type="button"
+          onClick={onRespirar}
+          className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 text-left shadow-[var(--shadow-1)] [touch-action:manipulation]"
+        >
+          <span className="flex items-center gap-3">
+            <IconChip icon={Wind} />
+            <span>
+              <span className="block text-[14px] font-semibold text-[var(--text-primary)]">
+                {respiro.hoy ? 'Hoy ya respiraste' : '¿Hoy no quieres meditar?'}
+              </span>
+              <span className="block text-[13px] text-[var(--text-secondary)]">
+                {respiro.hoy
+                  ? `${respiro.dias} ${respiro.dias === 1 ? 'día respirado' : 'días respirados'}`
+                  : `Respira ${minutosSugeridos(respiro.dias)} min, con eso basta`}
+              </span>
+            </span>
+          </span>
+          <span className="shrink-0 text-[13px] font-semibold text-[var(--accent)]">Respirar →</span>
+        </button>
+      </motion.section>
+
+      <motion.section variants={item} className="mt-3">
         <button
           type="button"
           onClick={onVerCamino}

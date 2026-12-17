@@ -15,6 +15,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { X, ShieldCheck, Lock } from 'lucide-react';
 import { Hairline } from '@/components/landing/ui';
 import { FondoFunnel, FunnelCta } from '@/components/funnel/ui';
+import { usePrecios } from '@/components/usePrecios';
 import { leerRespuestasInicio } from '@/components/funnel/storage';
 import { FRASE_PLANES, motivoDe, type Motivo } from '@/lib/punto-de-partida';
 
@@ -54,7 +55,12 @@ export default function Paywall() {
     if (r.motivo) setMotivo(motivoDe(r));
   }, []);
 
-  const seleccionado = PLANES[plan];
+  const precios = usePrecios();
+  const planes = {
+    anual: { ...PLANES.anual, precioMes: precios.anualPorMes, totalAnual: precios.totalAnual, montoCobro: precios.cobroAnual },
+    mensual: { ...PLANES.mensual, precioMes: precios.mensual, montoCobro: precios.cobroMensual },
+  };
+  const seleccionado = planes[plan];
 
   // Links de checkout de Hotmart (públicos por diseño). Mientras no estén configurados en
   // Vercel (NEXT_PUBLIC_HOTMART_CHECKOUT_ANUAL / _MENSUAL) el botón sigue yendo a /login.
@@ -104,8 +110,9 @@ export default function Paywall() {
 
           {/* (4)(5) Plan cards — anual primero en el DOM, pre-seleccionado */}
           <motion.div variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, visible: { opacity: 1, y: 0 } }} className="flex flex-col gap-3">
-            <PlanCard id="anual" index={0} activo={plan === 'anual'} onClick={() => setPlan('anual')} {...PLANES.anual} />
-            <PlanCard id="mensual" index={1} activo={plan === 'mensual'} onClick={() => setPlan('mensual')} {...PLANES.mensual} />
+            <PlanCard id="anual" index={0} activo={plan === 'anual'} onClick={() => setPlan('anual')} {...planes.anual} />
+            <PlanCard id="mensual" index={1} activo={plan === 'mensual'} onClick={() => setPlan('mensual')} {...planes.mensual} />
+            {precios.nota && <p className="text-center text-[13px] text-[var(--text-secondary)]">{precios.nota}</p>}
           </motion.div>
 
           {/* C4 — timeline del trial (el visual default de todo paywall CON trial) */}
