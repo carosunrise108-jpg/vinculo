@@ -20,7 +20,7 @@ Si aparece tensión, cansancio o algo que no entiendes, solo lo notas. Eso ya es
 
 Hola. Qué bueno que estás aquí. [pausa 3 s]
 
-Ponte cómoda, sentada o recostada. Y si quieres, cierra los ojos. [pausa 5 s]
+Busca una postura cómoda, con el cuerpo en una silla o recostado. Y si quieres, cierra los ojos. [pausa 5 s]
 
 Empieza con tres respiraciones largas. Inhala… [pausa 3 s] …y exhala. [pausa 5 s] Inhala… [pausa 3 s] …y exhala. [pausa 5 s] Una más. [pausa 8 s]
 
@@ -94,7 +94,7 @@ Esta práctica te ayuda a mirar lo que sientes desde un poquito más atrás.
 
 ### LA PRÁCTICA (guion de audio)
 
-Bienvenida. [pausa 3 s] Siéntate cómoda y respira. Inhala… [pausa 3 s] …exhala. [pausa 5 s] Inhala… [pausa 3 s] …exhala. [pausa 8 s]
+Qué bueno tenerte aquí. [pausa 3 s] Busca una postura cómoda y respira. Inhala… [pausa 3 s] …exhala. [pausa 5 s] Inhala… [pausa 3 s] …exhala. [pausa 8 s]
 
 Hoy vamos a imaginar algo. [pausa 4 s]
 
@@ -112,7 +112,7 @@ Ese cielo también eres tú. La parte de ti que puede mirar lo que sientes, y no
 
 Repite despacio, en silencio: "Siento esto, y no soy solo esto". [pausa 10 s] "Siento esto, y no soy solo esto". [pausa 15 s]
 
-Si hoy el clima es muy difícil, no tienes que quedarte sola con él. Puedes pedir apoyo. Mirar desde el cielo no es esconderse: es tomar un poquito de espacio para cuidarte. [pausa 10 s]
+Si hoy el clima es muy difícil, no tienes que cargarlo por tu cuenta. Puedes pedir apoyo. Mirar desde el cielo no es esconderse: es tomar un poquito de espacio para cuidarte. [pausa 10 s]
 
 Vamos a volver. Respira hondo. [pausa 5 s] Mueve el cuerpo con suavidad. [pausa 5 s]
 
@@ -125,7 +125,7 @@ Gracias por darte este espacio. Hasta mañana.
 
 **Para escribir en tu Diario:** *"Hoy siento…, pero no soy solo eso. También soy…"*
 
-> **Nota de seguridad para la pantalla de después:** *Si lo que sientes es muy pesado o te asusta, no tienes que llevarlo sola. Habla con alguien de confianza o consulta las líneas de ayuda de tu país en la app.*
+> **Nota de seguridad para la pantalla de después:** *Si lo que sientes es muy pesado o te asusta, no tienes que cargarlo por tu cuenta. Habla con alguien de confianza o consulta las líneas de ayuda de tu país en la app.*
 
 ---
 
@@ -174,7 +174,7 @@ Tu tiempo terminó. [pausa 3 s] Detente un momento donde estés. [pausa 4 s] Res
 **Escritura guiada · 4 min** (con un audio opcional de 30 s) · archivo opcional: `presencia-05-intro`
 
 ### ANTES (texto en pantalla)
-Todas tenemos pensamientos que dan vueltas: "no soy suficiente", "nadie me busca", "debería estar mejor". Se repiten tanto que parecen verdades.
+Todos tenemos pensamientos que dan vueltas: "no soy suficiente", "nadie me busca", "debería estar mejor". Se repiten tanto que parecen verdades.
 Hoy no vas a discutir con ellos. Solo vas a observarlos, como quien mira pasar autos desde la ventana.
 
 ### LA PRÁCTICA
@@ -185,9 +185,9 @@ Respira hondo. [pausa 5 s] Hoy vas a mirar tus pensamientos repetidos, sin creer
 
 **Preguntas para escribir (en pantalla):**
 1. ¿Qué pensamiento se repite mucho en mi cabeza últimamente?
-2. ¿Cuándo aparece con más fuerza (de noche, estando sola, después de ver redes…)?
+2. ¿Cuándo aparece con más fuerza (de noche, a solas, después de ver redes…)?
 3. ¿Cómo me hace sentir cuando le creo del todo?
-4. Si una amiga muy querida me dijera ese mismo pensamiento sobre sí misma, ¿qué le contestaría?
+4. Si alguien a quien quiero mucho me dijera ese mismo pensamiento sobre su propia vida, ¿qué le contestaría?
 
 ### DESPUÉS
 - Léelo en voz baja. ¿Qué parte de ese pensamiento es un hecho y qué parte es una interpretación?
@@ -201,26 +201,26 @@ Respira hondo. [pausa 5 s] Hoy vas a mirar tus pensamientos repetidos, sin creer
 **Audio · 5 min** · archivo: `presencia-06`
 
 ### ANTES (texto en pantalla)
-Muchas veces tratamos a los demás con más ternura que a nosotras mismas.
+Muchas veces tratamos a los demás con más ternura que a nuestra propia persona.
 Esta práctica es un ejercicio de bondad: repetir frases amables hacia ti, como las que le dirías a alguien que quieres mucho. Puede sentirse raro al principio, y está bien.
 
 ### LA PRÁCTICA (guion de audio)
 
 Hola. Qué bonito que estés aquí. [pausa 4 s]
 
-Siéntate cómoda. Pon una mano en tu corazón, si quieres, y siente su calor. Respira. Inhala… [pausa 3 s] …exhala. [pausa 5 s] Inhala… [pausa 3 s] …exhala. [pausa 8 s]
+Busca una postura cómoda. Pon una mano en tu corazón, si quieres, y siente su calor. Respira. Inhala… [pausa 3 s] …exhala. [pausa 5 s] Inhala… [pausa 3 s] …exhala. [pausa 8 s]
 
-Piensa en alguien a quien quieras mucho: una persona, una mascota, una niña que fuiste. Alguien con quien sea fácil ser tierna. [pausa 12 s]
+Piensa en alguien a quien quieras mucho: una persona, una mascota, tu propia infancia. Alguien con quien te salga fácil la ternura. [pausa 12 s]
 
 Fíjate en cómo se siente tu corazón al pensar en esa presencia. [pausa 10 s]
 
-Ahora, repite en silencio, hacia esa persona: "Que estés bien. Que estés tranquila. Que te sientas acompañada." [pausa 12 s]
+Ahora, repite en silencio, hacia esa persona: "Que estés bien. Que estés en calma. Que sientas compañía." [pausa 12 s]
 
-Otra vez, despacio. "Que estés bien. Que estés tranquila. Que te sientas acompañada." [pausa 12 s]
+Otra vez, despacio. "Que estés bien. Que estés en calma. Que sientas compañía." [pausa 12 s]
 
-Y ahora, deja que esa misma ternura se vuelva hacia ti. [pausa 6 s] Repite, con tus propias palabras si quieres: "Que yo esté bien. Que yo esté tranquila. Que me sienta acompañada." [pausa 15 s]
+Y ahora, deja que esa misma ternura se vuelva hacia ti. [pausa 6 s] Repite, con tus propias palabras si quieres: "Que yo esté bien. Que yo esté en calma. Que sienta compañía." [pausa 15 s]
 
-Otra vez. "Que yo esté bien." [pausa 6 s] "Que yo esté tranquila." [pausa 6 s] "Que me sienta acompañada." [pausa 12 s]
+Otra vez. "Que yo esté bien." [pausa 6 s] "Que yo esté en calma." [pausa 6 s] "Que sienta compañía." [pausa 12 s]
 
 Si aparece resistencia, o una voz que dice "no me lo merezco", no la empujes. Solo nótala, y vuelve a la frase. [pausa 15 s]
 
@@ -250,7 +250,7 @@ Hoy vas a agradecerte por eso, y reconocer lo que ya sabes de ti.
 
 Hola. Qué bonito llegar hasta aquí contigo. [pausa 4 s]
 
-Ponte cómoda. Cierra los ojos si quieres. Empieza con tres respiraciones largas. Inhala… [pausa 3 s] exhala. [pausa 5 s] Inhala… [pausa 3 s] exhala. [pausa 5 s] Una más. [pausa 10 s]
+Busca una postura cómoda. Cierra los ojos si quieres. Empieza con tres respiraciones largas. Inhala… [pausa 3 s] exhala. [pausa 5 s] Inhala… [pausa 3 s] exhala. [pausa 5 s] Una más. [pausa 10 s]
 
 Durante esta etapa te diste tiempo para escuchar tu cuerpo, ponerle nombre a lo que sientes, caminar con atención, mirar tus pensamientos y tratarte con bondad. [pausa 8 s]
 
@@ -266,7 +266,7 @@ Pon una mano en el corazón. Y dile a esa parte de ti que siente, que piensa, qu
 
 Esta etapa tampoco se termina: puedes volver a Presencia cada vez que te sientas lejos de ti, y cada vez será un poco más honda. [pausa 8 s]
 
-Cuando estés lista, la siguiente etapa se llama Raíz. Ahí empezaremos a entender de dónde vienen tus patrones. Pero sin prisa: puedes quedarte en Presencia el tiempo que quieras. [pausa 6 s]
+Cuando quieras, la siguiente etapa se llama Raíz. Ahí empezaremos a entender de dónde vienen tus patrones. Pero sin prisa: puedes quedarte en Presencia el tiempo que quieras. [pausa 6 s]
 
 Respira hondo una vez más. [pausa 5 s] Mueve los dedos. Abre los ojos cuando quieras.
 
@@ -277,7 +277,7 @@ Estoy contigo. Gracias por llegar hasta aquí.
 - ¿Qué práctica de Presencia quieres llevarte a tu día a día?
 - ¿Qué le dirías hoy a la persona que empezó esta etapa?
 
-**Para escribir en tu Diario (carta a ti misma):** *"Querida yo: en Presencia descubrí que…"*
+**Para escribir en tu Diario (carta para ti):** *"Para mí: en Presencia descubrí que…"*
 
 ---
 

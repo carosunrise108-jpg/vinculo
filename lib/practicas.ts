@@ -46,7 +46,7 @@ export const PRACTICAS: Practica[] = [
     antes: [
       'Hoy no tienes que lograr nada. Solo llegar.',
       'Esta práctica es para que tu cuerpo y tu mente se encuentren en el mismo lugar: aquí, ahora.',
-      'Busca un sitio donde nadie te interrumpa. Siéntate cómoda o recuéstate. Si quieres, cierra los ojos.',
+      'Busca un sitio donde nadie te interrumpa. Siéntate o recuéstate con comodidad. Si quieres, cierra los ojos.',
     ],
     audios: [{ clave: 'quietud-01', etiqueta: 'Respiración para llegar' }],
     despues: [
