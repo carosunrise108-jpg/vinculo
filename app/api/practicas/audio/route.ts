@@ -3,13 +3,14 @@ import { createClient as createAdmin } from '@supabase/supabase-js';
 import { createClient as createServerSupabase } from '@/lib/supabase/server';
 import { tieneAcceso, type PerfilAcceso } from '@/lib/membership-fsm';
 import { PRACTICAS } from '@/lib/practicas';
+import { CLAVES_VOZ } from '@/lib/respiracion';
 
 // Entrega la URL firmada (temporal) de un audio del bucket PRIVADO `practicas`, SOLO a quien tiene
 // sesión y suscripción vigente — verificado aquí en el servidor, no en la pantalla. Sin esta ruta
 // nadie puede escuchar los audios: el bucket no tiene ninguna política pública ni de cliente.
 export const runtime = 'nodejs';
 
-const CLAVES_VALIDAS = new Set(PRACTICAS.flatMap((p) => p.audios.map((a) => a.clave)));
+const CLAVES_VALIDAS = new Set([...PRACTICAS.flatMap((p) => p.audios.map((a) => a.clave)), ...CLAVES_VOZ]);
 const SEGUNDOS_URL = 60 * 60; // una hora alcanza para escuchar un audio completo
 
 function limpiarEnv(v: string | undefined): string {

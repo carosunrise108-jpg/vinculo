@@ -363,6 +363,29 @@ export function PantallaHoy({
         </h1>
       </motion.header>
 
+      <motion.section variants={item} aria-label="Respirar" className="mb-3">
+        <button
+          type="button"
+          onClick={onRespirar}
+          className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 text-left shadow-[var(--shadow-1)] [touch-action:manipulation]"
+        >
+          <span className="flex items-center gap-3">
+            <IconChip icon={Wind} />
+            <span>
+              <span className="block text-[14px] font-semibold text-[var(--text-primary)]">
+                {respiro.hoy ? 'Hoy ya respiraste' : 'Tu respiración de hoy'}
+              </span>
+              <span className="block text-[13px] text-[var(--text-secondary)]">
+                {respiro.hoy
+                  ? `${respiro.dias} ${respiro.dias === 1 ? 'día respirado' : 'días respirados'}`
+                  : `${minutosSugeridos(respiro.dias)} min · aunque hoy no medites`}
+              </span>
+            </span>
+          </span>
+          <span className="shrink-0 text-[13px] font-semibold text-[var(--accent)]">Respirar →</span>
+        </button>
+      </motion.section>
+
       {/* Objeto principal: la práctica de hoy — dato héroe + next best action */}
       <motion.section variants={item} aria-label="Tu práctica de hoy" className="relative">
         <div className="rounded-[var(--radius-card)] bg-[var(--surface)] p-6 shadow-[var(--shadow-2)]">
@@ -446,30 +469,7 @@ export function PantallaHoy({
         </div>
       </motion.section>
 
-      <motion.section variants={item} aria-label="Respirar" className="mt-6">
-        <button
-          type="button"
-          onClick={onRespirar}
-          className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 text-left shadow-[var(--shadow-1)] [touch-action:manipulation]"
-        >
-          <span className="flex items-center gap-3">
-            <IconChip icon={Wind} />
-            <span>
-              <span className="block text-[14px] font-semibold text-[var(--text-primary)]">
-                {respiro.hoy ? 'Hoy ya respiraste' : '¿Hoy no quieres meditar?'}
-              </span>
-              <span className="block text-[13px] text-[var(--text-secondary)]">
-                {respiro.hoy
-                  ? `${respiro.dias} ${respiro.dias === 1 ? 'día respirado' : 'días respirados'}`
-                  : `Respira ${minutosSugeridos(respiro.dias)} min, con eso basta`}
-              </span>
-            </span>
-          </span>
-          <span className="shrink-0 text-[13px] font-semibold text-[var(--accent)]">Respirar →</span>
-        </button>
-      </motion.section>
-
-      <motion.section variants={item} className="mt-3">
+      <motion.section variants={item} className="mt-6">
         <button
           type="button"
           onClick={onVerCamino}

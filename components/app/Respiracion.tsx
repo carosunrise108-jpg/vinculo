@@ -6,7 +6,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Check, Minus, Plus, X } from 'lucide-react';
-import { faseEn, minutosSugeridos, MINUTOS_MAX, MINUTOS_MIN, TECNICAS, type TecnicaId } from '@/lib/respiracion';
+import {
+  faseEn, minutosSugeridos, vozIntro, MINUTOS_MAX, MINUTOS_MIN, TECNICAS, VOZ_CIERRE, type TecnicaId,
+} from '@/lib/respiracion';
+import { useVozRespiracion } from '@/components/app/useVozRespiracion';
 
 const BOTON_CLARO =
   'flex min-h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-pill)] bg-[var(--surface)] text-[15px] font-semibold text-[var(--text-primary)] [touch-action:manipulation]';
@@ -27,7 +30,7 @@ export function PantallaRespiracion({
   const sugeridos = minutosSugeridos(diasRespirados);
   const [tecnicaId, setTecnicaId] = useState<TecnicaId>('pareja');
   const [minutos, setMinutos] = useState(sugeridos);
-  const [paso, setPaso] = useState<'elegir' | 'respirar' | 'fin'>('elegir');
+  const [paso, setPaso] = useState<'elegir' | 'intro' | 'respirar' | 'fin'>('elegir');
   const [segundo, setSegundo] = useState(0);
   const [errorGuardado, setErrorGuardado] = useState(false);
   const hechos = useRef(0);
@@ -35,6 +38,7 @@ export function PantallaRespiracion({
 
   const tecnica = TECNICAS.find((t) => t.id === tecnicaId)!;
   const total = minutos * 60;
+  const { decir, callar } = useVozRespiracion([vozIntro(tecnicaId), ...tecnica.fases.map((f) => f.voz), VOZ_CIERRE]);
 
   const guardar = async () => {
     setErrorGuardado(!(await onGuardar(tecnicaId, hechos.current)));
@@ -43,6 +47,7 @@ export function PantallaRespiracion({
   const terminar = (segundos: number) => {
     hechos.current = segundos;
     setPaso('fin');
+    decir(VOZ_CIERRE);
     void guardar();
   };
 
@@ -66,10 +71,24 @@ export function PantallaRespiracion({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paso, total]);
 
-  const fase = faseEn(tecnica, segundo);
+  const { fase, cuenta } = faseEn(tecnica, segundo);
+
+  // La voz marca cada cambio de fase.
+  const numeroFase = segundo - cuenta + 1;
+  useEffect(() => {
+    if (paso === 'respirar') decir(fase.voz);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paso, numeroFase]);
+
+  // Si hay introducción grabada, el conteo empieza cuando termina.
+  const empezar = () => {
+    setSegundo(0);
+    setPaso(decir(vozIntro(tecnicaId), () => setPaso('respirar')) ? 'intro' : 'respirar');
+  };
 
   // Si respiró al menos un minuto y se detiene antes, ese minuto cuenta.
   const detener = () => {
+    callar();
     if (segundo >= 60) terminar(segundo);
     else {
       setPaso('elegir');
@@ -84,7 +103,7 @@ export function PantallaRespiracion({
     >
       <div className="mx-auto flex w-full max-w-[520px] flex-1 flex-col px-4 pb-8">
         <div className="flex h-14 items-center justify-between">
-          <button type="button" onClick={onCerrar} aria-label="Cerrar" className="-ml-2 flex size-11 items-center justify-center">
+          <button type="button" onClick={() => { callar(); onCerrar(); }} aria-label="Cerrar" className="-ml-2 flex size-11 items-center justify-center">
             <X size={20} strokeWidth={2.2} />
           </button>
         </div>
@@ -159,13 +178,27 @@ export function PantallaRespiracion({
 
             <button
               type="button"
-              onClick={() => {
-                setSegundo(0);
-                setPaso('respirar');
-              }}
+              onClick={empezar}
               className={`mt-auto ${BOTON_CLARO}`}
             >
               Empezar a respirar
+            </button>
+          </div>
+        )}
+
+        {paso === 'intro' && (
+          <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+            <p className="text-[22px] font-bold [font-family:var(--font-display)]">Escucha y acomódate</p>
+            <p className="text-[14px] opacity-85">{tecnica.como}</p>
+            <button
+              type="button"
+              onClick={() => {
+                callar();
+                setPaso('respirar');
+              }}
+              className="flex h-12 items-center px-4 text-[15px] font-medium underline"
+            >
+              Saltar introducción
             </button>
           </div>
         )}
@@ -185,12 +218,14 @@ export function PantallaRespiracion({
                 animate={{ scale: reduce ? 0.8 : fase.abre ? 1 : 0.55 }}
                 transition={{ duration: reduce ? 0 : fase.segundos, ease: 'easeInOut' }}
               />
-              <p
-                aria-live="assertive"
-                className="relative max-w-44 text-center text-[20px] font-bold leading-tight text-[var(--text-primary)] [font-family:var(--font-display)]"
-              >
-                {fase.texto}
-              </p>
+              <div className="relative flex max-w-44 flex-col items-center text-center text-[var(--text-primary)] [font-family:var(--font-display)]">
+                <p aria-live="assertive" className="text-[20px] font-bold leading-tight">
+                  {fase.texto}
+                </p>
+                <p aria-hidden="true" className="mt-2 text-[40px] font-bold leading-none tabular-nums">
+                  {cuenta}
+                </p>
+              </div>
             </div>
             <div className="flex w-full flex-col items-center gap-4">
               <p className="text-[28px] font-bold tabular-nums [font-family:var(--font-display)]">{reloj(total - segundo)}</p>

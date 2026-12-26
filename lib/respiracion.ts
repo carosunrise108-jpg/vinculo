@@ -8,6 +8,8 @@ export interface Fase {
   segundos: number;
   /** El círculo queda grande (inhalar) o pequeño (exhalar). */
   abre: boolean;
+  /** Audio corto con la voz que marca esta fase (bucket `practicas`). */
+  voz: string;
 }
 
 export interface Tecnica {
@@ -27,8 +29,8 @@ export const TECNICAS: Tecnica[] = [
     para: 'Para encontrar tu centro',
     como: 'Inhala y exhala por la nariz durante el mismo tiempo.',
     fases: [
-      { texto: 'Inhala', segundos: 4, abre: true },
-      { texto: 'Exhala', segundos: 4, abre: false },
+      { texto: 'Inhala', segundos: 4, abre: true, voz: 'respira-inhala' },
+      { texto: 'Exhala', segundos: 4, abre: false, voz: 'respira-exhala' },
     ],
   },
   {
@@ -38,8 +40,8 @@ export const TECNICAS: Tecnica[] = [
     para: 'Para soltar el día',
     como: 'Inhala por la nariz y deja que el aire salga más despacio.',
     fases: [
-      { texto: 'Inhala', segundos: 4, abre: true },
-      { texto: 'Exhala', segundos: 6, abre: false },
+      { texto: 'Inhala', segundos: 4, abre: true, voz: 'respira-inhala' },
+      { texto: 'Exhala', segundos: 6, abre: false, voz: 'respira-exhala' },
     ],
   },
   {
@@ -49,12 +51,20 @@ export const TECNICAS: Tecnica[] = [
     para: 'Para ordenar la mente',
     como: 'Con el pulgar y el anular, tapa una fosa de la nariz a la vez.',
     fases: [
-      { texto: 'Inhala por la izquierda', segundos: 4, abre: true },
-      { texto: 'Exhala por la derecha', segundos: 4, abre: false },
-      { texto: 'Inhala por la derecha', segundos: 4, abre: true },
-      { texto: 'Exhala por la izquierda', segundos: 4, abre: false },
+      { texto: 'Inhala por la izquierda', segundos: 4, abre: true, voz: 'respira-inhala-izquierda' },
+      { texto: 'Exhala por la derecha', segundos: 4, abre: false, voz: 'respira-exhala-derecha' },
+      { texto: 'Inhala por la derecha', segundos: 4, abre: true, voz: 'respira-inhala-derecha' },
+      { texto: 'Exhala por la izquierda', segundos: 4, abre: false, voz: 'respira-exhala-izquierda' },
     ],
   },
+];
+
+export const VOZ_CIERRE = 'respira-cierre';
+export const vozIntro = (id: TecnicaId) => `respira-${id}-intro`;
+
+/** Todos los audios de respiración que la app sabe pedir. */
+export const CLAVES_VOZ = [
+  ...new Set([VOZ_CIERRE, ...TECNICAS.flatMap((t) => [vozIntro(t.id), ...t.fases.map((f) => f.voz)])]),
 ];
 
 export const MINUTOS_MIN = 1;
@@ -65,12 +75,13 @@ export function minutosSugeridos(diasRespirados: number): number {
   return Math.min(10, 1 + Math.floor(diasRespirados / 5));
 }
 
-export function faseEn(tecnica: Tecnica, segundo: number): Fase {
+/** La fase de ese segundo y el conteo dentro de ella (1, 2, 3…). */
+export function faseEn(tecnica: Tecnica, segundo: number): { fase: Fase; cuenta: number } {
   const ciclo = tecnica.fases.reduce((t, f) => t + f.segundos, 0);
   let resto = segundo % ciclo;
   for (const fase of tecnica.fases) {
-    if (resto < fase.segundos) return fase;
+    if (resto < fase.segundos) return { fase, cuenta: resto + 1 };
     resto -= fase.segundos;
   }
-  return tecnica.fases[0];
+  return { fase: tecnica.fases[0], cuenta: 1 };
 }
