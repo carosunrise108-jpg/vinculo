@@ -1,7 +1,7 @@
 'use client';
 
-// LOGIN — Vínculo. Sigue 50-DISENO-ONBOARDING-PAYWALL.md → E. Passwordless por
-// defecto (26-AUTH-MODERNO.md, decisión de ESTADO.md): magic link + Google.
+// LOGIN — Vínculo. Sigue 50-DISENO-ONBOARDING-PAYWALL.md → E. Enlace mágico + Google
+// (26-AUTH-MODERNO.md). Correo y contraseña solo para cuentas creadas a mano (auditoría).
 // Supabase Auth REAL desde la Sesión 6 — el enlace lo envía Supabase (Resend llega
 // en un paso posterior de la Sesión 6 para personalizar la plantilla de correo).
 
@@ -15,6 +15,9 @@ type Estado = 'idle' | 'enviando' | 'enviado' | 'error';
 
 export default function Login() {
   const [email, setEmail] = useState('');
+  const [clave, setClave] = useState('');
+  const [errorClave, setErrorClave] = useState(false);
+  const [entrando, setEntrando] = useState(false);
   const [estado, setEstado] = useState<Estado>('idle');
   const [segundos, setSegundos] = useState(0);
 
@@ -49,6 +52,19 @@ export default function Login() {
     }, 1000);
   };
 
+  const entrarConClave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorClave(false);
+    setEntrando(true);
+    const { error } = await createClient().auth.signInWithPassword({ email: email.trim(), password: clave });
+    if (error) {
+      setErrorClave(true);
+      setEntrando(false);
+      return;
+    }
+    window.location.assign('/app');
+  };
+
   const continuarConGoogle = async () => {
     const supabase = createClient();
     await supabase.auth.signInWithOAuth({
@@ -80,8 +96,13 @@ export default function Login() {
               </motion.div>
 
               <motion.div variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }} className="flex flex-col gap-3">
+                <form onSubmit={entrarConClave} className="flex flex-col gap-3">
                 <input
                   type="email"
+                  name="email"
+                  autoComplete="email"
+                  aria-label="Correo"
+                  required
                   inputMode="email"
                   autoFocus
                   placeholder="tu@correo.com"
@@ -97,6 +118,34 @@ export default function Login() {
                 {estado === 'error' && (
                   <p className="text-[13px] text-[var(--color-error)]">No pudimos enviar el enlace. Revisa el correo e intenta de nuevo.</p>
                 )}
+                <input
+                  type="password"
+                  name="password"
+                  autoComplete="current-password"
+                  aria-label="Contraseña"
+                  placeholder="Contraseña"
+                  required
+                  value={clave}
+                  onChange={(e) => {
+                    setClave(e.target.value);
+                    setErrorClave(false);
+                  }}
+                  className="h-14 w-full rounded-[var(--radius-button)] border border-[color-mix(in_oklab,var(--text-tertiary)_30%,transparent)] bg-[var(--surface)] px-4 text-[16px] text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
+                />
+                {errorClave && (
+                  <p role="alert" className="text-[13px] text-[var(--color-error)]">
+                    El correo o la contraseña no coinciden. Revísalos e intenta de nuevo.
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={entrando}
+                  className="flex h-[52px] w-full items-center justify-center rounded-[var(--radius-button)] border border-[var(--accent)] text-[15px] font-semibold text-[var(--accent)] disabled:opacity-60 [touch-action:manipulation]"
+                >
+                  {entrando ? 'Entrando…' : 'Entrar con contraseña'}
+                </button>
+                </form>
+                <p className="text-center text-[13px] text-[var(--text-secondary)]">o sin contraseña</p>
                 <FunnelCta onClick={enviar} disabled={estado === 'enviando'}>
                   {estado === 'enviando' ? 'Enviando…' : 'Enviarme mi enlace de acceso'}
                 </FunnelCta>
@@ -111,7 +160,7 @@ export default function Login() {
               </motion.div>
 
               <motion.p variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }} className="flex items-center justify-center gap-1.5 text-center text-[13px] text-[var(--text-secondary)]">
-                <Lock size={13} strokeWidth={2} aria-hidden="true" /> Sin contraseñas: te llegará un enlace de un solo uso.
+                <Lock size={13} strokeWidth={2} aria-hidden="true" /> El enlace llega a tu correo y sirve una sola vez.
               </motion.p>
             </>
           ) : (

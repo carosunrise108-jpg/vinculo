@@ -243,3 +243,4 @@ impacto. Ejecutado:
 - ✅ (2026-12-17) Responsable legal: Angie Carolina Pereira Melo, Colombia; correo de soporte soportevinculo@gmail.com (pendiente confirmar que la cuenta existe).
 - ✅ (2026-12-17) Textos de la app y guiones de audio adaptados a lenguaje neutro (decisión de la usuaria; publicidad sigue dirigida a mujeres). Pendiente: que la usuaria revise las frases y haga push; después revisor-visual.
 - ✅ (2026-12-26) Respiración: paso diario arriba en Hoy, conteo en pantalla y voz opcional (10 audios respira-*, docs/contenido/respiracion-para-grabar.md). Guiones de Raíz en borrador (docs/contenido/raiz-guiones.md): tras aprobarlos, cargar en lib/practicas.ts y ajustar el resumen de la etapa 3. Pendiente push.
+- (2026-12-30) Login: se agregó correo + contraseña (junto a enlace mágico y Google) para el usuario de auditoría. Pendiente: push, crear el usuario en Supabase (lo hace la dueña) y activarle el acceso en profiles.
