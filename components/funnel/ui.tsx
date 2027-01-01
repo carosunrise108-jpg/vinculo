@@ -7,7 +7,8 @@
 
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/components/useReducedMotion';
 import { ChevronLeft, Check, X } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Hairline, IconChip, Kicker } from '@/components/landing/ui';

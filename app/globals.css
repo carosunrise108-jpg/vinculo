@@ -1,2 +1,5 @@
 @import "tailwindcss";
 @import "../components/landing/tokens.css";
+
+/* Instrument Serif solo tiene peso 400: el navegador no debe inventar negrita. */
+h1, h2, h3, span { font-synthesis-weight: none; }

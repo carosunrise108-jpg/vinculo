@@ -246,3 +246,5 @@ impacto. Ejecutado:
 - (2026-12-30) Login: se agregó correo + contraseña (junto a enlace mágico y Google) para el usuario de auditoría. Pendiente: push, crear el usuario en Supabase (lo hace la dueña) y activarle el acceso en profiles.
 - ✅ (2027-01-01) Audios de Quietud subidos a practicas (9/9, nombres verificados). Falta que la dueña confirme que suenan en producción.
 - ⏸️ (2027-01-01) Eco en audios de Quietud: la dueña los reedita y vuelve a subir con el mismo nombre. La app no aplica efectos al sonido.
+- ✅ (2027-01-01) Dueña APRUEBA la página de ventas. Se quitó la FAQ de cuánto contenido hay: CONDICIÓN antes de vender = todas las meditaciones cargadas y abiertas.
+- POSPUESTO (2027-01-01): veredicto landing (29/40, 13/20), veredicto onboarding (28/40, 12/20), veredicto paywall (29/40, 14/20) = NO LISTA tras 2 pasadas con correcciones. Pendiente que requiere a la dueña: FICHA-AVATAR al enfoque de meditación y ajustes de texto. Detalle en docs/revisiones/*-veredicto.md.

@@ -4,7 +4,8 @@
 // Fondo "Amanecer", el mismo de la Práctica (FICHA-ARTE v2).
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/components/useReducedMotion';
 import { Check, Minus, Plus, X } from 'lucide-react';
 import {
   faseEn, minutosSugeridos, vozIntro, MINUTOS_MAX, MINUTOS_MIN, TECNICAS, VOZ_CIERRE, type TecnicaId,

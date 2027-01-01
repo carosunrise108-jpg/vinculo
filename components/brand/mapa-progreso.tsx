@@ -6,7 +6,8 @@
 // La cámara se aleja sola cuando se abren más etapas: el mapa literalmente "se extiende".
 // Sale solo de datos que ya existen (RegistroApp + prácticas por etapa): sin tablas nuevas.
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/components/useReducedMotion';
 import { ETAPAS, type RegistroApp } from '@/components/app/storage';
 import { ETAPAS_DISPONIBLES, practicasDeEtapa } from '@/lib/practicas';
 

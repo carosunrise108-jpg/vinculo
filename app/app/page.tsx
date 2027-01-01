@@ -9,16 +9,8 @@
 // (el recorrido de inicio se sube con components/app/storage.ts → migrarOnboardingSiHaceFalta).
 
 import { useEffect, useRef, useState } from 'react';
-import {
-  AnimatePresence,
-  MotionConfig,
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-  type Variants,
-} from 'motion/react';
+import { AnimatePresence, MotionConfig, animate, motion, useMotionValue, useTransform, type Variants } from 'motion/react';
+import { useReducedMotion } from '@/components/useReducedMotion';
 import { Bell, Check, Compass, Home as HomeIcon, Lock, LogOut, Map as MapIcon, MessageCircle, NotebookText, Pause, Play, Wind, X } from 'lucide-react';
 import { Hairline, IconChip } from '@/components/landing/ui';
 import { VinculoSimbolo } from '@/components/brand/simbolo';

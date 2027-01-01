@@ -123,7 +123,7 @@ export default function LandingVinculo() {
           precioMes: precios.anualPorMes,
           totalAnual: precios.totalAnual,
           ahorro: 'Más de la mitad de descuento vs. mensual',
-          descomposicionDia: precios.nota ?? 'menos de $0.15 al día',
+          descomposicionDia: precios.nota ?? 'menos de US$0.15 al día',
           ctaLabel: CTA_LABEL,
           ctaHref: CTA_HREF,
           features: [
@@ -175,11 +175,6 @@ export default function LandingVinculo() {
             respuestaMarked: 'Las prácticas de la primera etapa duran [b]entre 3 y 15 minutos[/b].',
           },
           {
-            pregunta: '¿Cuánto contenido hay hoy?',
-            respuestaMarked:
-              'Está abierta la primera etapa, [b]Quietud, con 7 prácticas[/b] que puedes volver a recorrer. Las siguientes se abren cuando estén listas.',
-          },
-          {
             pregunta: '¿Es terapia?',
             respuestaMarked:
               'No. Vínculo es acompañamiento personal y [b]no reemplaza a un profesional[/b]. Si estás en un momento muy difícil, busca ayuda profesional.',
@@ -209,6 +204,7 @@ export default function LandingVinculo() {
       {/* 10. FOOTER LEGAL */}
       <FooterLegal
         appName="Vínculo"
+        logo={<VinculoSimbolo size={20} color="var(--text-primary)" />}
         soporteEmail="soportevinculo@gmail.com"
         enlaces={[
           { label: 'Privacidad', href: '/privacidad' },

@@ -17,9 +17,9 @@ export function usePrecios() {
   const local = (usd: number) => (cambio ? enMonedaLocal(usd, cambio) : null);
 
   return {
-    mensual: local(USD.mensual) ?? '$8.99',
-    anualPorMes: local(USD.anualPorMes) ?? '$4.17',
-    porDia: local(USD.anualPorDia) ?? '$0.15',
+    mensual: local(USD.mensual) ?? 'US$8.99',
+    anualPorMes: local(USD.anualPorMes) ?? 'US$4.17',
+    porDia: local(USD.anualPorDia) ?? 'US$0.15',
     totalAnual: cambio ? `${local(USD.anual)} al año (US$49.99)` : 'Se cobra US$49.99/año',
     cobroMensual: local(USD.mensual) ?? 'US$8.99',
     cobroAnual: local(USD.anual) ?? 'US$49.99',

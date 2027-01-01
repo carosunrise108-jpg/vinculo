@@ -1,14 +1,19 @@
 # VEREDICTO revisor-visual — onboarding
-Fecha: 2026-09-23 00:00
-Screenshot: docs/revisiones/onboarding-q1-v5.png
-Usabilidad: 30/40
+Fecha: 2027-01-01 00:00
+Screenshot: docs/revisiones/onboarding-375.png
+Usabilidad: 28/40
 Craft: 12/20
-Copy (si vende): N-A
+Copy (si vende): 12/20
 Fidelidad (si hubo referencia): N-A
 Veredicto: NO LISTA
 Top defectos:
-1. [Cuerpo de q1/q2/q3/q4/q6, entre el último chip y el footnote "Puedes cambiar tu respuesta más adelante"] Queda un vacío de ~150-200px sin contenido — el footnote con mt-auto solo reubicó el vacío al fondo, no lo llenó → centrar verticalmente el bloque de contenido en vez de anclarlo arriba, o agregar un elemento que ocupe ese espacio con intención (ilustración de apoyo, dato de contexto).
-2. [recon1/recon2/loading, tercio inferior de la pantalla] Sigue habiendo 30-45% de blanco debajo del CTA/checklist pese al pt-10 — la corrección de la ronda 4 redujo el vacío pero no lo eliminó → agrandar el ícono/ilustración o sumar contenido secundario (cita, mini-dato) proporcional a la altura real de estas pantallas.
-3. [Header, botón X → diálogo de salida] window.confirm() nativo del navegador rompe el sistema visual cálido/redondeado de la app (popup gris del sistema, tipografía y botones ajenos a la marca) → reemplazar por un AlertDialog propio con los tokens de FICHA-ARTE (radio, color, tipografía).
-4. [Fondo, franja central de cada pantalla] El 4º blob radial centrado (surface-2 32%) sigue siendo imperceptible en el screenshot real — el propio comentario del código admite que ya fue "imperceptible" en 3 rondas previas y la opacidad actual repite el patrón → subir el contraste/opacidad del blob central o cambiar de técnica (textura sutil) hasta que se vea en captura real, no solo en teoría.
-5. [Pantalla loading, número de %] El contador de porcentaje salta directo a cada valor (25/50/75/100) sin animación de conteo, y no hay celebración al llegar a 100% antes de navegar al paywall → animar el conteo dígito a dígito y agregar un pulso/celebración breve al completar antes del onListo.
+1. [Resultado, primera vista] El CTA fijo corta "Tu momento" por la mitad y la tarjeta del Mapa gasta cerca de 380px, con vacío arriba y abajo del dibujo -> ajustar el viewBox al dibujo real o limitar el SVG a unos 200px, y poner un degradado sobre la franja del CTA.
+2. [Bienvenida] Entra estática, sin hairline degradado, sin grano (lo pide FICHA-ARTE), sin palabra clave en acento y con "hábito." sola en la segunda línea -> entrada escalonada de 50-80ms con reduced-motion, text-balance, 1-3 palabras destacadas, un hairline y capa de grano.
+3. [Preguntas, mitad inferior] Unos 265px vacíos entre el cuarto chip y el pie, y el pie queda pegado al borde inferior con "a ti." huérfano -> añadir pb-6 y text-balance al pie, y repartir el alto (bloque de pregunta centrado).
+4. [Encabezado y márgenes, las tres vistas] Margen lateral de 16px en preguntas y 24px en bienvenida y resultado; en la 1/7 la barra queda corrida por el hueco del botón Atrás; el resultado no tiene salida ni el mismo encabezado -> un solo margen de 24px, barra a todo el ancho con Atrás en el encabezado, y el mismo encabezado en el resultado.
+5. [Navegación, verificado en código] El paso vive solo en estado local: el botón atrás del teléfono sale de todo el recorrido y recargar vuelve a la bienvenida -> guardar el paso en la URL (historial) y retomarlo al recargar.
+
+Detalle usabilidad: h1:3 h2:3 h3:3 h4:3 h5:3 h6:3 h7:2 h8:2 h9:3 h10:3
+Detalle craft: jerarquía:3 profundidad:3 identidad:2 movimiento:2 encaje:2
+Detalle copy: idea:3 especificidad:2 emoción:2 oferta:2 acción:3
+Notas de copy: "Ver mi plan para empezar" lleva a la pantalla de planes de pago y "plan" se lee como el plan de práctica. FICHA-AVATAR describe el enfoque anterior; la traza del copy solo es parcial hasta actualizarla. Los textos están aprobados por la dueña; cambiarlos requiere su visto bueno.

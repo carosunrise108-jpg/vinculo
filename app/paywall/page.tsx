@@ -11,9 +11,10 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { motion, useReducedMotion } from 'motion/react';
-import { X, ShieldCheck, Lock } from 'lucide-react';
-import { Hairline } from '@/components/landing/ui';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/components/useReducedMotion';
+import { X, ShieldCheck, Lock, Check } from 'lucide-react';
+import { CheckCustom, Hairline } from '@/components/landing/ui';
 import { FondoFunnel, FunnelCta } from '@/components/funnel/ui';
 import { usePrecios } from '@/components/usePrecios';
 import { leerRespuestasInicio } from '@/components/funnel/storage';
@@ -23,12 +24,12 @@ type PlanId = 'anual' | 'mensual';
 
 const PLANES = {
   anual: {
-    nombre: 'Anual', badge: 'MEJOR VALOR', precioMes: '$4.17',
+    nombre: 'Anual', badge: 'MEJOR VALOR', precioMes: 'US$4.17',
     totalAnual: 'Se cobra US$49.99/año', ahorro: 'Más de la mitad de descuento vs. mensual',
     diaCobro: 'el día 8', montoCobro: 'US$49.99',
   },
   mensual: {
-    nombre: 'Mensual', badge: null, precioMes: '$8.99',
+    nombre: 'Mensual', badge: null, precioMes: 'US$8.99',
     totalAnual: null, ahorro: null,
     diaCobro: 'el día 8', montoCobro: 'US$8.99',
   },
@@ -62,10 +63,19 @@ export default function Paywall() {
   };
   const seleccionado = planes[plan];
 
+  const [abriendo, setAbriendo] = useState(false);
+  // Al volver con el botón atrás, el navegador restaura la página: se libera el botón.
+  useEffect(() => {
+    const volver = () => setAbriendo(false);
+    window.addEventListener('pageshow', volver);
+    return () => window.removeEventListener('pageshow', volver);
+  }, []);
+
   // Links de checkout de Hotmart (públicos por diseño). Mientras no estén configurados en
   // Vercel (NEXT_PUBLIC_HOTMART_CHECKOUT_ANUAL / _MENSUAL) el botón sigue yendo a /login.
   const irAlPago = () => {
     const destino = plan === 'anual' ? CHECKOUT.anual : CHECKOUT.mensual;
+    setAbriendo(true);
     if (destino) window.location.href = destino;
     else router.push('/login');
   };
@@ -108,15 +118,25 @@ export default function Paywall() {
             )}
           </motion.div>
 
+          <motion.ul variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, visible: { opacity: 1, y: 0 } }} className="flex flex-col gap-2">
+            {['Prácticas guiadas, empezando por Quietud', 'Tu respiración de cada día', 'Tu Mapa y tu Diario privado'].map((b) => (
+              <li key={b} className="flex items-start gap-3 text-[15px] text-[var(--text-primary)]">
+                <CheckCustom />
+                {b}
+              </li>
+            ))}
+          </motion.ul>
+
           {/* (4)(5) Plan cards — anual primero en el DOM, pre-seleccionado */}
           <motion.div variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, visible: { opacity: 1, y: 0 } }} className="flex flex-col gap-3">
-            <PlanCard id="anual" index={0} activo={plan === 'anual'} onClick={() => setPlan('anual')} {...planes.anual} />
-            <PlanCard id="mensual" index={1} activo={plan === 'mensual'} onClick={() => setPlan('mensual')} {...planes.mensual} />
+            <PlanCard activo={plan === 'anual'} onClick={() => setPlan('anual')} {...planes.anual} />
+            <PlanCard activo={plan === 'mensual'} onClick={() => setPlan('mensual')} {...planes.mensual} />
             {precios.nota && <p className="text-center text-[13px] text-[var(--text-secondary)]">{precios.nota}</p>}
           </motion.div>
 
           {/* C4 — timeline del trial (el visual default de todo paywall CON trial) */}
-          <motion.div variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, visible: { opacity: 1, y: 0 } }} className="flex flex-col gap-3 rounded-[var(--radius-card)] bg-[var(--surface)] p-4">
+          <motion.div variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, visible: { opacity: 1, y: 0 } }} className="flex flex-col">
+            <Hairline className="flex flex-col gap-3 p-4">
             <TimelineItem activo index={0} label="Hoy — acceso completo" detalle="Tu Camino, tu Mapa y tu Diario" />
             <TimelineItem index={1} label="Tus 7 días de prueba" detalle="Practica y decide con calma si sigues" />
             <TimelineItem
@@ -125,15 +145,22 @@ export default function Paywall() {
               label={`El ${seleccionado.diaCobro.replace('el ', '')} — 1er cobro: ${seleccionado.montoCobro}`}
               detalle="Cancela antes sin costo"
             />
+            </Hairline>
           </motion.div>
 
           {/* (6) CTA héroe — píldora "tinta" (FICHA-ARTE v2: el acento no es fondo de botón) */}
           <motion.div variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, visible: { opacity: 1, y: 0 } }}>
-            <FunnelCta onClick={irAlPago}>Empezar mis 7 días gratis</FunnelCta>
+            <FunnelCta onClick={irAlPago} disabled={abriendo}>
+              {abriendo ? 'Abriendo el pago seguro…' : 'Empezar mis 7 días gratis'}
+            </FunnelCta>
             {/* (7) Reversibilidad — corta a propósito: el timeline de arriba ya es la
                 verdad del puente (C4bis prohíbe duplicarla) */}
             <p className="mt-3 text-center text-[13px] text-[var(--text-secondary)]">
-              Cancela cuando quieras
+              Cancela cuando quieras ·{' '}
+              <a href="/reembolsos" className="underline">Garantía de 30 días</a>
+            </p>
+            <p className="mt-1 text-center text-[13px] text-[var(--text-secondary)]">
+              Al continuar aceptas los <a href="/terminos" className="underline">Términos</a>
             </p>
           </motion.div>
 
@@ -151,7 +178,7 @@ export default function Paywall() {
           {/* (9) Trust row */}
           <motion.div variants={{ hidden: { opacity: 0, y: reduce ? 0 : 16 }, visible: { opacity: 1, y: 0 } }} className="flex items-center justify-center gap-4 text-[13px] text-[var(--text-secondary)]">
             <span className="flex items-center gap-1.5"><Lock size={14} strokeWidth={2} /> Pago seguro con Hotmart</span>
-            <span className="flex items-center gap-1.5"><ShieldCheck size={14} strokeWidth={2} /> Garantía 30 días</span>
+            <span className="flex items-center gap-1.5"><ShieldCheck size={14} strokeWidth={2} /> Tus datos son privados</span>
           </motion.div>
         </motion.div>
       </div>
@@ -160,36 +187,40 @@ export default function Paywall() {
 }
 
 function PlanCard({
-  activo, index, onClick, nombre, badge, precioMes, totalAnual, ahorro,
+  activo, onClick, nombre, badge, precioMes, totalAnual, ahorro,
 }: {
-  id: PlanId; activo: boolean; index: number; onClick: () => void; nombre: string; badge: string | null;
+  activo: boolean; onClick: () => void; nombre: string; badge: string | null;
   precioMes: string; totalAnual: string | null; ahorro: string | null;
 }) {
-  const contenido = (
-    <div
-      className="relative"
-      style={{
-        boxShadow: activo ? undefined : '0 6px 14px -9px color-mix(in oklab, var(--text-primary) 26%, transparent)',
-      }}
-    >
+  return (
+    <div className="relative">
       {badge && (
-        <span className="absolute -top-3 left-4 rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--bg)]">
+        <span className="absolute -top-3 left-4 z-10 rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[var(--bg)]">
           {badge}
         </span>
       )}
       <motion.button
         type="button"
+        aria-pressed={activo}
         whileTap={{ scale: 0.97 }}
         onClick={onClick}
-        className={`w-full rounded-[var(--radius-card)] p-4 text-left transition-colors [touch-action:manipulation] ${
+        className={`w-full rounded-[var(--radius-card)] border-2 p-4 text-left transition-colors [touch-action:manipulation] ${
           activo
-            ? 'bg-[color-mix(in_oklab,var(--accent)_6%,var(--surface))] shadow-[0_14px_28px_-12px_color-mix(in_oklab,var(--accent)_40%,transparent)]'
-            : 'border border-[color-mix(in_oklab,var(--text-tertiary)_28%,transparent)] bg-[var(--surface)]'
+            ? 'border-[var(--accent)] bg-[color-mix(in_oklab,var(--accent-2)_18%,var(--surface))] shadow-[0_14px_28px_-12px_color-mix(in_oklab,var(--accent)_40%,transparent)]'
+            : 'border-[color-mix(in_oklab,var(--text-tertiary)_28%,transparent)] bg-[var(--surface)]'
         }`}
       >
-        <div className="flex items-center justify-between">
-          <span className="text-[16px] font-semibold text-[var(--text-primary)]">{nombre}</span>
-          <span className="text-[22px] font-bold tabular-nums text-[var(--text-primary)] [font-family:var(--font-display)]">
+        <div className="flex items-center justify-between gap-3">
+          <span className="flex items-center gap-2 text-[16px] font-semibold text-[var(--text-primary)]">
+            <span
+              aria-hidden="true"
+              className={`flex size-5 items-center justify-center rounded-full border-2 ${activo ? 'border-[var(--accent)] bg-[var(--accent)]' : 'border-[var(--text-tertiary)]'}`}
+            >
+              {activo && <Check size={12} strokeWidth={3} color="var(--bg)" />}
+            </span>
+            {nombre}
+          </span>
+          <span className="text-right text-[22px] tabular-nums text-[var(--text-primary)] [font-family:var(--font-display)]">
             {precioMes}<span className="text-[13px] font-medium text-[var(--text-secondary)]">/mes</span>
           </span>
         </div>
@@ -197,11 +228,6 @@ function PlanCard({
         {ahorro && <p className="mt-1 text-[13px] font-semibold text-[var(--accent)]">{ahorro}</p>}
       </motion.button>
     </div>
-  );
-  return activo ? (
-    <Hairline emphasis>{contenido}</Hairline>
-  ) : (
-    contenido
   );
 }
 
@@ -223,7 +249,7 @@ function TimelineItem({
           />
         )}
       </div>
-      <div className="pb-3">
+      <div className={ultimo ? '' : 'pb-3'}>
         <p className="text-[16px] font-semibold text-[var(--text-primary)]">{label}</p>
         <p className="text-[13px] text-[var(--text-secondary)]">{detalle}</p>
       </div>

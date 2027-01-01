@@ -7,16 +7,17 @@
 // Modelo 2 anónimo (ESTADO.md): sin registro aquí — las respuestas viven en
 // localStorage (components/funnel/storage.ts) hasta el login post-paywall.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Clock, Play, Sprout } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/components/useReducedMotion';
+import { ChevronLeft, Clock, Play, Sprout } from 'lucide-react';
 import { IconChip } from '@/components/landing/ui';
 import { VinculoSimbolo } from '@/components/brand/simbolo';
 import { MapaProgreso } from '@/components/brand/mapa-progreso';
 import { CartaConexion } from '@/components/brand/carta-conexion';
-import { FunnelHeader, BarraProgreso, ChipOpcion, PantallaPregunta, FunnelCta } from '@/components/funnel/ui';
-import { guardarRespuestasInicio } from '@/components/funnel/storage';
+import { FunnelHeader, BarraProgreso, ChipOpcion, PantallaPregunta, FunnelCta, FondoFunnel } from '@/components/funnel/ui';
+import { guardarRespuestasInicio, leerRespuestasInicio } from '@/components/funnel/storage';
 import {
   PREGUNTAS,
   motivoDe,
@@ -36,6 +37,12 @@ export default function Onboarding() {
   const [seleccion, setSeleccion] = useState<string | null>(null);
   const [errorGuardado, setErrorGuardado] = useState(false);
 
+  // Si recarga o vuelve, sus respuestas siguen marcadas.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setRespuestas(leerRespuestasInicio());
+  }, []);
+
   const elegir = (idPregunta: string, valor: string) => {
     if (seleccion !== null) return; // evita el doble toque mientras avanza
     setSeleccion(valor);
@@ -43,10 +50,11 @@ export default function Onboarding() {
       const nuevas = { ...respuestas, [idPregunta]: valor };
       setRespuestas(nuevas);
       setSeleccion(null);
+      const guardado = guardarRespuestasInicio(nuevas);
       if (typeof paso === 'number' && paso < PREGUNTAS.length - 1) {
         setPaso(paso + 1);
       } else {
-        setErrorGuardado(!guardarRespuestasInicio(nuevas));
+        setErrorGuardado(!guardado);
         setPaso('resultado');
       }
     }, 300);
@@ -60,14 +68,10 @@ export default function Onboarding() {
   return (
     <div className="min-h-dvh bg-[var(--bg)] [font-family:var(--font-body)]">
       {paso !== 'bienvenida' && paso !== 'resultado' && (
-        <div className="mx-auto flex min-h-dvh w-full max-w-[520px] flex-col px-4">
-          <FunnelHeader
-            onCerrar={() => {
-              if (window.confirm('¿Seguro que quieres salir? Vas a perder tus respuestas de hoy.')) {
-                router.push('/');
-              }
-            }}
-          />
+        <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[520px] flex-col px-4">
+          <FondoFunnel />
+          <div className="relative z-10 flex flex-1 flex-col">
+          <FunnelHeader onCerrar={() => router.push('/')} />
           <BarraProgreso
             pct={((paso + 1) / PREGUNTAS.length) * 100}
             onAtras={paso > 0 ? atras : undefined}
@@ -88,7 +92,7 @@ export default function Onboarding() {
                       key={op.valor}
                       index={oi}
                       label={op.label}
-                      seleccionado={seleccion === op.valor}
+                      seleccionado={(seleccion ?? respuestas[p.id]) === op.valor}
                       onClick={() => elegir(p.id, op.valor)}
                     />
                   ))}
@@ -96,6 +100,7 @@ export default function Onboarding() {
               ) : null
             )}
           </AnimatePresence>
+          </div>
         </div>
       )}
 
@@ -106,6 +111,7 @@ export default function Onboarding() {
           respuestas={respuestas}
           errorGuardado={errorGuardado}
           onEmpezarCamino={() => router.push('/paywall')}
+          onAtras={() => setPaso(PREGUNTAS.length - 1)}
         />
       )}
     </div>
@@ -126,7 +132,7 @@ function PantallaBienvenida({ onComenzar }: { onComenzar: () => void }) {
             'radial-gradient(circle at 42% 60%, var(--accent-2) 0%, var(--accent-3) 38%, color-mix(in oklab, var(--accent-cielo) 60%, transparent) 62%, transparent 75%)',
         }}
       />
-      <div className="relative z-10 flex justify-center pt-14">
+      <div aria-hidden="true" className="absolute left-1/2 top-[14%] z-10 flex size-64 -translate-x-1/2 items-center justify-center">
         <VinculoSimbolo size={56} color="var(--surface)" />
       </div>
       <div className="relative z-10 mt-auto flex flex-col items-center gap-4 pb-10 text-center">
@@ -137,7 +143,8 @@ function PantallaBienvenida({ onComenzar }: { onComenzar: () => void }) {
       </div>
       <div className="relative z-10 flex flex-col gap-3.5">
         <FunnelCta onClick={onComenzar}>Encontrar mi punto de partida</FunnelCta>
-        <a href="/login" className="flex h-11 items-center justify-center text-[15px] font-medium" style={{ color: 'var(--surface)' }}>
+        <p className="text-center text-[14px] font-medium text-[var(--text-primary)]">7 preguntas cortas</p>
+        <a href="/login" className="flex h-11 items-center justify-center text-[15px] font-medium text-[var(--text-primary)] underline">
           Ya tengo cuenta
         </a>
       </div>
@@ -149,10 +156,12 @@ function PantallaResultado({
   respuestas,
   errorGuardado,
   onEmpezarCamino,
+  onAtras,
 }: {
   respuestas: RespuestasInicio;
   errorGuardado: boolean;
   onEmpezarCamino: () => void;
+  onAtras: () => void;
 }) {
   const reduce = useReducedMotion();
   const motivo = motivoDe(respuestas);
@@ -169,8 +178,11 @@ function PantallaResultado({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: reduce ? 0 : 0.3 }}
-      className="mx-auto flex min-h-dvh w-full max-w-[520px] flex-col gap-6 px-6 pt-12 pb-8"
+      className="mx-auto flex min-h-dvh w-full max-w-[520px] flex-col gap-6 px-6 pt-4"
     >
+      <button type="button" onClick={onAtras} className="-mb-3 flex h-11 w-fit items-center gap-1 text-[14px] font-medium text-[var(--text-secondary)]">
+        <ChevronLeft size={18} aria-hidden="true" /> Atrás
+      </button>
       <div className="flex flex-col gap-2">
         <span className="text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--text-secondary)]">
           La semilla de tu Mapa
@@ -181,7 +193,7 @@ function PantallaResultado({
       </div>
 
       <figure className="flex flex-col gap-3 rounded-[var(--radius-card)] bg-[var(--surface)] p-4 shadow-[var(--shadow-1)]">
-        <div className="mx-auto w-full max-w-[280px]">
+        <div className="mx-auto w-full max-w-[200px]">
           <MapaProgreso registro={null} />
         </div>
         <figcaption className="text-center text-[14px] leading-snug text-[var(--text-secondary)]">
@@ -201,7 +213,14 @@ function PantallaResultado({
         ))}
       </ul>
 
-      <CartaConexion motivo={motivo} />
+      <details className="group">
+        <summary className="flex h-12 cursor-pointer list-none items-center justify-center rounded-[var(--radius-card)] bg-[var(--surface)] text-[15px] font-semibold text-[var(--accent)] shadow-[var(--shadow-1)]">
+          Leer la carta que escribimos para ti
+        </summary>
+        <div className="mt-3">
+          <CartaConexion motivo={motivo} />
+        </div>
+      </details>
 
       {errorGuardado && (
         <p role="alert" className="text-center text-[13px] text-[var(--color-error)]">
@@ -211,7 +230,9 @@ function PantallaResultado({
       )}
 
       <div className="flex-1" />
-      <FunnelCta onClick={onEmpezarCamino}>Ver mi plan para empezar</FunnelCta>
+      <div className="sticky bottom-0 -mx-6 bg-[var(--bg)] px-6 pt-3 pb-6">
+        <FunnelCta onClick={onEmpezarCamino}>Ver mi plan para empezar</FunnelCta>
+      </div>
     </motion.div>
   );
 }

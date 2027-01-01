@@ -8,7 +8,8 @@
 // a las 40 palabras). Expand animado por altura, reduced-motion respetado.
 
 import { useId, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { useReducedMotion } from '@/components/useReducedMotion';
 import { ChevronDown } from 'lucide-react';
 import { Kicker, SectionShell, useReveal, VIEWPORT_ONCE } from './ui';
 import { MarkedCopy, warnCopy, warnRango } from './MarkedCopy';
