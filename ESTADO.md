@@ -245,3 +245,4 @@ impacto. Ejecutado:
 - ✅ (2026-12-26) Respiración: paso diario arriba en Hoy, conteo en pantalla y voz opcional (10 audios respira-*, docs/contenido/respiracion-para-grabar.md). Guiones de Raíz en borrador (docs/contenido/raiz-guiones.md): tras aprobarlos, cargar en lib/practicas.ts y ajustar el resumen de la etapa 3. Pendiente push.
 - (2026-12-30) Login: se agregó correo + contraseña (junto a enlace mágico y Google) para el usuario de auditoría. Pendiente: push, crear el usuario en Supabase (lo hace la dueña) y activarle el acceso en profiles.
 - ✅ (2027-01-01) Audios de Quietud subidos a practicas (9/9, nombres verificados). Falta que la dueña confirme que suenan en producción.
+- ⏸️ (2027-01-01) Eco en audios de Quietud: la dueña los reedita y vuelve a subir con el mismo nombre. La app no aplica efectos al sonido.
